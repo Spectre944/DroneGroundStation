@@ -7,10 +7,14 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
 {
     ui->setupUi(this);
 
+    m_reconInfo = new ReconInfo(this);
+    m_bdbg = new BdbgWidget(this);
     m_spectrum = new SpectrumView(this);
     m_eventLog = new EventLog(this);
     m_timeSeries = new TimeSeriesView(this);
 
+    addInstrumentWidget(m_reconInfo);
+    addInstrumentWidget(m_bdbg);
     addInstrumentWidget(m_spectrum);
     addInstrumentWidget(m_timeSeries);
     addInstrumentWidget(m_eventLog);

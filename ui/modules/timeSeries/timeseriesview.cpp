@@ -33,9 +33,9 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
     tf.setPointSizeF(tf.pointSizeF() * 1.15);
     title->setFont(tf);
     m_source = new QLabel(this);
+    m_source->setWordWrap(true);
     head->addWidget(title);
-    head->addSpacing(8);
-    head->addWidget(m_source, 1);
+    head->addStretch(1);
     // вид: всё на одном графике или панелями
     m_together = new QPushButton(tr("Разом"), this);
     m_apart = new QPushButton(tr("Окремо"), this);
@@ -49,13 +49,15 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
     m_reset = new QPushButton(tr("Весь політ"), this);
     head->addWidget(m_reset);
     lay->addLayout(head);
+    lay->addWidget(m_source);           // источник — отдельной строкой: страница «Прилади» узкая
 
     // ---- какие графики показывать ----
     auto *opts = new QHBoxLayout();
     m_paed = new QCheckBox(tr("ПАЕД"), this);
     m_height = new QCheckBox(tr("Висота"), this);
     m_batt = new QCheckBox(tr("Акумулятор"), this);
-    m_log = new QCheckBox(tr("ПАЕД — логарифмічна шкала"), this);
+    m_log = new QCheckBox(tr("Лог. шкала"), this);
+    m_log->setToolTip(tr("ПАЕД — логарифмічна шкала"));
     for (QCheckBox *c : {m_paed, m_height, m_batt})
         c->setChecked(true);
     opts->addWidget(m_paed);

@@ -6,6 +6,8 @@
 #include "ui/modules/spectrumView/spectrumview.h"
 #include "ui/modules/eventLog/eventlog.h"
 #include "ui/modules/timeSeries/timeseriesview.h"
+#include "ui/modules/devices/bdbgwidget.h"
+#include "ui/modules/devices/reconinfo.h"
 
 namespace Ui {
 class InstrumentsPage;
@@ -30,12 +32,17 @@ public:
     /// Окно спектра и журнал событий (Р2-11) — данные подаёт MainWindow::setupCore
     SpectrumView   *spectrumView() const   { return m_spectrum; }
     EventLog       *eventLog() const       { return m_eventLog; }
+    /// Карточки сверху страницы: сводка полёта и прибор БДБГ-15С
+    ReconInfo      *reconInfo() const      { return m_reconInfo; }
+    BdbgWidget     *bdbg() const           { return m_bdbg; }
 
 private:
     Ui::InstrumentsPage *ui;
     TimeSeriesView *m_timeSeries = nullptr;
     SpectrumView   *m_spectrum = nullptr;
     EventLog       *m_eventLog = nullptr;
+    ReconInfo      *m_reconInfo = nullptr;
+    BdbgWidget     *m_bdbg = nullptr;
 };
 
 #endif // INSTRUMENTSPAGE_H
