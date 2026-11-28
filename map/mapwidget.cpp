@@ -1839,6 +1839,22 @@ void MapWidget::setArchivePoints(const QVector<Measurement> &points)
     archivePointsLayer->setMeasurements(points);
 }
 
+void MapWidget::selectLiveMeasurement(const QDateTime &time)
+{
+    if (m_viewing)
+        return;                         // на карте прошлый полёт — точек текущего нет
+    for (int i = m_liveMeasurements.size() - 1; i >= 0; --i)
+        if (m_liveMeasurements[i].time == time) {
+            measurementLayer->selectIndexAndCenter(i);
+            return;
+        }
+}
+
+Measurement MapWidget::liveMeasurement(int index) const
+{
+    return m_viewing ? Measurement() : m_liveMeasurements.value(index);
+}
+
 void MapWidget::selectArchivePoint(int index)
 {
     archivePointsLayer->selectIndexAndCenter(index);

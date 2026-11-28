@@ -1622,6 +1622,109 @@ Start spectrum acquisition?</translation>
     </message>
 </context>
 <context>
+    <name>FlightPoints</name>
+    <message>
+        <location filename="../ui/modules/devices/flightpoints.cpp" line="+19"/>
+        <source>Точки поточного польоту</source>
+        <translation>Current flight points</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Координати</source>
+        <translation>Coordinates</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>БДБГ-15С</source>
+        <translation>BDBG-15S</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Стан</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Координати
+ш: %1
+д: %2
+
+Час:  %3
+Дата: %4</source>
+        <translation>Coordinates
+lat: %1
+lon: %2
+
+Time: %3
+Date: %4</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>ПАЕД: ...... %1
+На 1 м: .... %2
+Висота: .... %3
+Темп. код: . %4</source>
+        <translation>Dose rate: . %1
+At 1 m: .... %2
+Height: .... %3
+Temp. code:  %4</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 м</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>поза областю</source>
+        <translation>out of area</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>висота поза діапазоном</source>
+        <translation>height out of range</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>стан БДБГ</source>
+        <translation>BDBG status</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>відмова приладу</source>
+        <translation>instrument failure</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Вимір: ..... %1
+Джерело: ... %2
+Достовірна:  %3</source>
+        <translation>Measurement: %1
+Source: .... %2
+Reliable: .. %3</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>SD-карта</source>
+        <translation>SD card</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>радіо</source>
+        <translation>radio</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ні</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>так</source>
+        <translation>yes</translation>
+    </message>
+</context>
+<context>
     <name>GeometryLayer</name>
     <message>
         <location filename="../map/mapwidget.cpp" line="+234"/>
@@ -2450,7 +2553,7 @@ Finish reconnaissance?</translation>
         <translation>Reconnaissance not finished</translation>
     </message>
     <message>
-        <location line="+115"/>
+        <location line="+128"/>
         <source>Експорт CSV — збережено</source>
         <translation>CSV export — saved</translation>
     </message>
@@ -2648,7 +2751,7 @@ Finish reconnaissance?</translation>
         <translation>Too many points</translation>
     </message>
     <message>
-        <location line="+129"/>
+        <location line="+145"/>
         <source>Режим: за командою оператора</source>
         <translation>Mode: on operator command</translation>
     </message>

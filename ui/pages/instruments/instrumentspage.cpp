@@ -1,4 +1,6 @@
 #include "instrumentspage.h"
+
+#include <QHBoxLayout>
 #include "ui_instrumentspage.h"
 
 InstrumentsPage::InstrumentsPage(QWidget *parent)
@@ -12,12 +14,22 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
     m_spectrum = new SpectrumView(this);
     m_eventLog = new EventLog(this);
     m_timeSeries = new TimeSeriesView(this);
+    m_points = new FlightPoints(this);
 
-    addInstrumentWidget(m_reconInfo);
+    // «Дані розвідки» и журнал событий — в одной строке: сводка слева, журнал справа
+    auto *reconRow = new QWidget(this);
+    auto *reconLay = new QHBoxLayout(reconRow);
+    reconLay->setContentsMargins(0, 0, 0, 0);
+    reconLay->setSpacing(12);
+    reconLay->addWidget(m_reconInfo, 1);
+    reconLay->addWidget(m_eventLog, 1);
+
+    // Порядок: БДБГ → спектр → графики полёта → дані розвідки + журнал → точки полёта
     addInstrumentWidget(m_bdbg);
     addInstrumentWidget(m_spectrum);
     addInstrumentWidget(m_timeSeries);
-    addInstrumentWidget(m_eventLog);
+    addInstrumentWidget(reconRow);
+    addInstrumentWidget(m_points);
 
 }
 
