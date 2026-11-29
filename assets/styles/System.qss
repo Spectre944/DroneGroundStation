@@ -1,1 +1,21 @@
-*{ font-size: 12pt; Font-family: Giga Sans; } 
+*{ font-size: 12pt; Font-family: Giga Sans; }
+
+QTableView {
+	font-size: 12pt; Font-family: Consolas;
+}
+
+/* Размеры текста: ThemeManager::processFontSizes пересчитывает от «Налаштування → Інтерфейс» */
+QLabel[textSize="xs"] { font-size: 8pt; }
+QLabel[textSize="sm"] { font-size: 10pt; }
+QLabel[textSize="md"] { font-size: 12pt; }
+QLabel[textSize="lg"] { font-size: 16pt; font-weight: bold; }
+QLabel[textSize="xl"] { font-size: 18pt; font-weight: bold; }
+
+QLabel[textColor="accept"] 	{ color: green; }
+QLabel[textColor="error"]   { color: red; }
+QLabel[textColor="warning"] { color: orange; }
+
+QLabel[textRole="secondary"] { color: gray; }
+
+/* Моноширинный текст (таблицы с точками-заполнителями, журнал, координаты): ThemeManager::setMono */
+*[mono="true"] { Font-family: Consolas; }

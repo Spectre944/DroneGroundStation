@@ -119,7 +119,10 @@ void PaedTrend::paintEvent(QPaintEvent *)
     const QFontMetricsF fm(sf);
 
     // «▾ графіки» / «▴ сховати» — справа сверху
-    const QString hint = m_expanded ? tr("▴ сховати") : tr("▾ графіки");
+    QString hint = m_expanded ? tr("▴ сховати") : tr("▾ графіки");
+    // узко (крупный шрифт) — только стрелка, чтобы не наезжать на «макс»
+    if (fm.horizontalAdvance(hint) + fm.horizontalAdvance(tr("макс %1").arg(QStringLiteral("0.00"))) + 24 > frame.width())
+        hint = m_expanded ? QStringLiteral("▴") : QStringLiteral("▾");
     p.setPen(m_hover || m_expanded ? StatusColor::info() : muted);
     p.drawText(QPointF(frame.right() - 6 - fm.horizontalAdvance(hint), frame.top() + fm.ascent() + 2), hint);
 

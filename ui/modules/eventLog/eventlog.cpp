@@ -1,4 +1,5 @@
 #include "eventlog.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QCheckBox>
 #include <QEvent>
@@ -40,6 +41,7 @@ EventLog::EventLog(QWidget *parent)
     m_view->setLineWrapMode(QPlainTextEdit::NoWrap);
     m_view->setMaximumBlockCount(m_max);
     m_view->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    ThemeManager::setMono(m_view);              // общий шрифт темы не перебивает моноширинный
     lay->addWidget(m_view, 1);
 
     connect(m_debugBox, &QCheckBox::toggled, this, &EventLog::setShowDebug);

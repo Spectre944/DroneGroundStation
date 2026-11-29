@@ -114,3 +114,6 @@ QPushButton[active="true"][buttonRole = "navigationButton"] {
 	background-color: #0078d7;
 	color: white;
 }
+
+/* Моноширинный текст (таблицы с точками-заполнителями, журнал, координаты): ThemeManager::setMono */
+*[mono="true"] { Font-family: Consolas; }

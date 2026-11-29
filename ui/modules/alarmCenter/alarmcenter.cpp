@@ -1,4 +1,5 @@
 #include "alarmcenter.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QEvent>
 #include <QHBoxLayout>
@@ -83,7 +84,7 @@ AlarmCenter::AlarmCenter(QWidget *parent)
 
     m_empty = new QLabel(tr("Тривог немає"), this);
     m_empty->setAlignment(Qt::AlignCenter);
-    m_empty->setStyleSheet(QStringLiteral("color: %1;").arg(StatusColor::muted().name()));
+    ThemeManager::setRole(m_empty, nullptr, "secondary");
     lay->addWidget(m_empty, 1);
 
     connect(m_ackAll, &QPushButton::clicked, this, &AlarmCenter::acknowledgeAll);
@@ -248,10 +249,7 @@ QWidget *AlarmCenter::makeRow(const Alarm &a)
     if (a.acknowledged)
         sub += tr(" · переглянуто");
     auto *meta = new QLabel(sub, row);
-    meta->setStyleSheet(QStringLiteral("color: %1;").arg(StatusColor::muted().name()));
-    QFont mf = meta->font();
-    mf.setPointSizeF(mf.pointSizeF() * 0.9);
-    meta->setFont(mf);
+    ThemeManager::setRole(meta, "sm", "secondary");   // время и состояние — мелкий серый текст
 
     texts->addWidget(ttl);
     texts->addWidget(meta);

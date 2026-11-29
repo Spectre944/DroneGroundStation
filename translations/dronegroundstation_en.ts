@@ -4,7 +4,7 @@
 <context>
     <name>AlarmCenter</name>
     <message>
-        <location filename="../ui/modules/alarmCenter/alarmcenter.cpp" line="+46"/>
+        <location filename="../ui/modules/alarmCenter/alarmcenter.cpp" line="+47"/>
         <source>Тривоги</source>
         <translation>Alarms</translation>
     </message>
@@ -44,7 +44,7 @@
         <translation> · reviewed</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+11"/>
         <source>Бачу</source>
         <translation>Seen</translation>
     </message>
@@ -146,7 +146,7 @@
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+126"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+133"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -393,7 +393,7 @@
 <context>
     <name>CsvExportWindow</name>
     <message>
-        <location filename="../ui/windows/csvexport/csvexport.cpp" line="+35"/>
+        <location filename="../ui/windows/csvexport/csvexport.cpp" line="+36"/>
         <source>Експорт у CSV</source>
         <translation>Export to CSV</translation>
     </message>
@@ -522,7 +522,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/database/databasepage.cpp" line="+14"/>
+        <location filename="../ui/pages/database/databasepage.cpp" line="+15"/>
         <source>тривога</source>
         <translation>alarm</translation>
     </message>
@@ -1205,7 +1205,7 @@ Start spectrum acquisition?</translation>
 <context>
     <name>EventLog</name>
     <message>
-        <location filename="../ui/modules/eventLog/eventlog.cpp" line="+28"/>
+        <location filename="../ui/modules/eventLog/eventlog.cpp" line="+29"/>
         <source>Налагодження</source>
         <translation>Debugging</translation>
     </message>
@@ -1225,7 +1225,7 @@ Start spectrum acquisition?</translation>
         <translation>Clear the window. Events remain in the database.</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+80"/>
         <source>Порт</source>
         <translation>Port</translation>
     </message>
@@ -1624,7 +1624,7 @@ Start spectrum acquisition?</translation>
 <context>
     <name>FlightPoints</name>
     <message>
-        <location filename="../ui/modules/devices/flightpoints.cpp" line="+19"/>
+        <location filename="../ui/modules/devices/flightpoints.cpp" line="+20"/>
         <source>Точки поточного польоту</source>
         <translation>Current flight points</translation>
     </message>
@@ -2416,7 +2416,7 @@ Reliable: .. %3</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/mainwindow.cpp" line="+118"/>
+        <location filename="../ui/mainwindow.cpp" line="+120"/>
         <source>Прилади</source>
         <translation>Instruments</translation>
     </message>
@@ -2427,17 +2427,17 @@ Reliable: .. %3</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>Розвідка</source>
         <translation>Reconnaissance</translation>
     </message>
     <message>
-        <location line="-24"/>
+        <location line="-28"/>
         <source>Налаштування</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+16"/>
         <source>Область пошуку встановлено — натисніть «Пошук» на сторінці «База даних»</source>
         <translation>Search area set — press «Search» on the «Database» page</translation>
     </message>
@@ -2907,12 +2907,13 @@ Finish reconnaissance?</translation>
         <translation>▾ charts</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="-7"/>
+        <location line="+78"/>
         <source>макс %1</source>
         <translation>max %1</translation>
     </message>
@@ -2930,7 +2931,7 @@ Finish reconnaissance?</translation>
 <context>
     <name>PreflightChecklist</name>
     <message>
-        <location filename="../ui/modules/preflight/preflightchecklist.cpp" line="+30"/>
+        <location filename="../ui/modules/preflight/preflightchecklist.cpp" line="+31"/>
         <location line="+9"/>
         <source>Передпольотна перевірка</source>
         <translation>Pre-flight check</translation>
@@ -3131,7 +3132,7 @@ Finish reconnaissance?</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../ui/modules/devices/reconinfo.cpp" line="+129"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="+132"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -3349,7 +3350,7 @@ Finish reconnaissance?</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../ui/pages/recon/reconpage.cpp" line="+470"/>
+        <location filename="../ui/pages/recon/reconpage.cpp" line="+471"/>
         <source>Політ почнеться разом із відправкою області на дрон</source>
         <translation>The flight will start when the area is sent to the drone</translation>
     </message>
@@ -3665,7 +3666,7 @@ Finish flight «%1»?</translation>
 <context>
     <name>SdDropArea</name>
     <message>
-        <location filename="../ui/windows/sdimport/sdimport.cpp" line="+34"/>
+        <location filename="../ui/windows/sdimport/sdimport.cpp" line="+35"/>
         <source>Перетягніть сюди файли *.CSV або папки з SD-карти
 або натисніть, щоб вибрати файли</source>
         <translation>Drag *.CSV files or SD card folders here
@@ -4580,7 +4581,7 @@ Maximum value: %2</translation>
         <translation>Restart now</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>Поріг «попередження» має бути меншим за поріг «тривога»</source>
         <translation>The «warning» threshold must be lower than the «alarm» threshold</translation>
     </message>
@@ -4740,8 +4741,8 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
 <context>
     <name>SpectrumView</name>
     <message>
-        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+40"/>
-        <location line="+353"/>
+        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+41"/>
+        <location line="+354"/>
         <source>Спектр</source>
         <translation>Spectrum</translation>
     </message>
@@ -5223,6 +5224,34 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
     </message>
 </context>
 <context>
+    <name>ThemeManager</name>
+    <message>
+        <location filename="../ui/modules/theme/thememanager.cpp" line="+100"/>
+        <source>Оновлення стилю</source>
+        <translation>Style update</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Застосування нового стилю може на кілька секунд пригальмувати програму.</source>
+        <translation>Applying the new style may slow the program down for a few seconds.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Що зробити?</source>
+        <translation>What would you like to do?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Застосувати зараз</source>
+        <translation>Apply now</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Після перезапуску</source>
+        <translation>After restart</translation>
+    </message>
+</context>
+<context>
     <name>TimeSeriesPlot</name>
     <message>
         <location filename="../ui/modules/timeSeries/timeseriesplot.cpp" line="+75"/>
@@ -5248,12 +5277,12 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
 <context>
     <name>TimeSeriesView</name>
     <message>
-        <location filename="../ui/modules/timeSeries/timeseriesview.cpp" line="+30"/>
+        <location filename="../ui/modules/timeSeries/timeseriesview.cpp" line="+31"/>
         <source>Графіки польоту</source>
         <translation>Flight charts</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Разом</source>
         <translation>Together</translation>
     </message>

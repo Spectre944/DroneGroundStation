@@ -31,6 +31,7 @@
 #include "ui/windows/sdimport/sdimport.h"
 #include "ui/windows/csvexport/csvexport.h"
 #include "ui/modules/leftMenu/leftmenu.h"
+#include "ui/modules/theme/thememanager.h"
 #include <memory>
 #include <limits>
 
@@ -49,6 +50,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ThemeManager::apply();              // тема и размеры текста из настроек
 
     setupMap();
     setupPages();
@@ -122,6 +124,10 @@ void MainWindow::setupPages()
 
     // --- связи страниц с картой ---
     connect(settingsPage, &SettingsPage::mapFileSelected, mapWidget, &MapWidget::setMapFile);
+    // Тема или размер текста изменены — применить сейчас или после перезапуска
+    connect(settingsPage, &SettingsPage::styleChangeRequested, this, [this](int themeId) {
+        ThemeManager::requestChange(this, themeId);
+    });
 
     connect(databasePage, &DatabasePage::archivePointsLoaded,          mapWidget, &MapWidget::setArchivePoints);
     connect(databasePage, &DatabasePage::clearArchiveMapDataRequested, mapWidget, &MapWidget::clearArchiveThreadLayerData);

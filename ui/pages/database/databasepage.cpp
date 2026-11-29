@@ -1,4 +1,5 @@
 #include "databasepage.h"
+#include "ui/modules/theme/thememanager.h"
 #include <QCoreApplication>
 #include "ui_databasepage.h"
 
@@ -52,7 +53,7 @@ void DatabasePage::setupUI()
     view = new StickyTableView(this);
     view->setModel(model);
     view->setAlternatingRowColors(true);
-    view->setFont(QFont("Consolas"));                  // точки-заполнители «ПАЕД: ....» выравниваются
+    ThemeManager::setMono(view);                  // точки-заполнители «ПАЕД: ....» выравниваются
     view->setTabKeyNavigation(false);
     view->setSelectionBehavior(QAbstractItemView::SelectRows);
     view->setSelectionMode(QAbstractItemView::SingleSelection);

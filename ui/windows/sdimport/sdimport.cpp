@@ -1,4 +1,5 @@
 #include "sdimport.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -314,7 +315,7 @@ void SdImport::onSdImported(const SdReport &r)
         if (l.color)
             val->setStyleSheet(QStringLiteral("color: %1").arg(QLatin1String(l.color)));
         auto *hint = new QLabel(l.hint, m_reportBox);
-        hint->setProperty("textRole", "secondary");
+        ThemeManager::setRole(hint, "sm", "secondary");
         m_reportGrid->addWidget(name, row, 0);
         m_reportGrid->addWidget(val, row, 1, Qt::AlignRight);
         m_reportGrid->addWidget(hint, row, 2);

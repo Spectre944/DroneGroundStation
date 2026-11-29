@@ -1,4 +1,5 @@
 #include "preflightchecklist.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QEvent>
 #include <QFrame>
@@ -79,7 +80,7 @@ PreflightChecklist::PreflightChecklist(QWidget *parent)
     auto *note = new QLabel(tr("Порядок як у логера: GPS → LIDAR → БДБГ → батарея → SD. "
                                "На першій помилці логер зупиняється й чекає повтору перевірки."), this);
     note->setWordWrap(true);
-    note->setStyleSheet(QStringLiteral("color: %1;").arg(StatusColor::muted().name()));
+    ThemeManager::setRole(note, "sm", "secondary");   // пояснение — мелкий серый текст
     lay->addWidget(note);
 
     connect(m_btnCheck, &QPushButton::clicked, this, [this] { send(1); });

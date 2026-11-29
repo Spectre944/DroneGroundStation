@@ -1,4 +1,5 @@
 #include "spectrumview.h"
+#include "ui/modules/theme/thememanager.h"
 #include "spectrumplot.h"
 #include "waterfallplot.h"
 
@@ -40,9 +41,10 @@ SpectrumView::SpectrumView(QWidget *parent)
     m_title = new QLabel(tr("Спектр"), this);
     QFont tf = m_title->font();
     tf.setBold(true);
-    tf.setPointSizeF(tf.pointSizeF() * 1.15);
     m_title->setFont(tf);
     m_state = new QLabel(this);
+    ThemeManager::setRole(m_title, "lg");           // размеры — ролями стиля
+    ThemeManager::setRole(m_state, "sm");
     // длинные заголовок и состояние переносятся — страница «Прилади» узкая, не шире панели
     m_title->setWordWrap(true);
     m_state->setWordWrap(true);
