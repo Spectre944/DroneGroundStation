@@ -742,6 +742,11 @@ public slots:
     */
     void setArchivePoints(const QVector<Measurement> &points);
     void selectArchivePoint(int index);
+    /// Точка текущего полёта по времени (таблица «Точки поточного польоту») — выделить и центрировать
+    void selectLiveMeasurement(const QDateTime &time);
+    /// Точка текущего полёта по номеру в слое (из measurementClicked); вне просмотра прошлого полёта
+    Measurement liveMeasurement(int index) const;
+    bool isViewingSession() const { return m_viewing; }
     void activeSearchAreaRecived(QString coordinates);
 
     // --- данные разведки (Ф5, Ф7, Ф8): подключаются к DroneCore ---

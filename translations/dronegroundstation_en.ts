@@ -137,6 +137,97 @@
     </message>
 </context>
 <context>
+    <name>BdbgWidget</name>
+    <message>
+        <location filename="../ui/modules/devices/bdbgwidget.ui" line="+14"/>
+        <location line="+21"/>
+        <source>БДБГ-15С</source>
+        <translation>BDBG-15S</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+126"/>
+        <source>немає даних</source>
+        <translation>no data</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>ПАЕД</source>
+        <translation>Dose rate</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+15"/>
+        <source>—</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-90"/>
+        <source>Статистична похибка БДБГ: логер її не передає (ID22) — відкрите питання</source>
+        <translation>BDBG statistical error: the logger does not transmit it (ID22) — open question</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>похибка: —</source>
+        <translation>error: —</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>ПАЕД на висоті польоту: %1</source>
+        <translation>Dose rate at flight height: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>На 1 м: %1</source>
+        <translation>At 1 m: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Висота: %1 м</source>
+        <translation>Height: %1 m</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Температура (код): %1</source>
+        <translation>Temperature (code): %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Байт Stat: 0x%1</source>
+        <translation>Stat byte: 0x%1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>%1 с тому</source>
+        <translation>%1 s ago</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 хв тому</source>
+        <translation>%1 min ago</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 год тому</source>
+        <translation>%1 h ago</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>БДБГ перевірено</source>
+        <translation>BDBG checked</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>БДБГ несправний</source>
+        <translation>BDBG faulty</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>БДБГ не перевірявся</source>
+        <translation>BDBG not checked</translation>
+    </message>
+</context>
+<context>
     <name>CoordHandler</name>
     <message>
         <location filename="../backend/coords/coordhandler.cpp" line="+785"/>
@@ -1531,6 +1622,109 @@ Start spectrum acquisition?</translation>
     </message>
 </context>
 <context>
+    <name>FlightPoints</name>
+    <message>
+        <location filename="../ui/modules/devices/flightpoints.cpp" line="+19"/>
+        <source>Точки поточного польоту</source>
+        <translation>Current flight points</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Координати</source>
+        <translation>Coordinates</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>БДБГ-15С</source>
+        <translation>BDBG-15S</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Стан</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Координати
+ш: %1
+д: %2
+
+Час:  %3
+Дата: %4</source>
+        <translation>Coordinates
+lat: %1
+lon: %2
+
+Time: %3
+Date: %4</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>ПАЕД: ...... %1
+На 1 м: .... %2
+Висота: .... %3
+Темп. код: . %4</source>
+        <translation>Dose rate: . %1
+At 1 m: .... %2
+Height: .... %3
+Temp. code:  %4</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 м</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>поза областю</source>
+        <translation>out of area</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>висота поза діапазоном</source>
+        <translation>height out of range</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>стан БДБГ</source>
+        <translation>BDBG status</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>відмова приладу</source>
+        <translation>instrument failure</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Вимір: ..... %1
+Джерело: ... %2
+Достовірна:  %3</source>
+        <translation>Measurement: %1
+Source: .... %2
+Reliable: .. %3</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>SD-карта</source>
+        <translation>SD card</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>радіо</source>
+        <translation>radio</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ні</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>так</source>
+        <translation>yes</translation>
+    </message>
+</context>
+<context>
     <name>GeometryLayer</name>
     <message>
         <location filename="../map/mapwidget.cpp" line="+234"/>
@@ -2249,12 +2443,12 @@ Start spectrum acquisition?</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+198"/>
+        <location line="+199"/>
         <source>Закінчити розвідку</source>
         <translation>Finish reconnaissance</translation>
     </message>
     <message>
-        <location line="-197"/>
+        <location line="-198"/>
         <source>ID08: логер закриває файл області і переходить у «Повернення»</source>
         <translation>ID08: the logger closes the area file and switches to «Return»</translation>
     </message>
@@ -2335,7 +2529,7 @@ Start spectrum acquisition?</translation>
         <translation>Build: %1&lt;br&gt;Qt %2</translation>
     </message>
     <message>
-        <location line="+131"/>
+        <location line="+132"/>
         <source>Логер закриє файл поточної області, зупинить вимірювання і перейде в режим «Повернення».
 
 Закінчити розвідку?</source>
@@ -2359,7 +2553,7 @@ Finish reconnaissance?</translation>
         <translation>Reconnaissance not finished</translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+128"/>
         <source>Експорт CSV — збережено</source>
         <translation>CSV export — saved</translation>
     </message>
@@ -2379,7 +2573,7 @@ Finish reconnaissance?</translation>
         <translation>No flights in the database yet</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+43"/>
         <source>Порт %1 не знайдено. Виберіть порт: Налаштування → Радіомодем.</source>
         <translation>Port %1 not found. Select a port: Settings → Radio modem.</translation>
     </message>
@@ -2557,7 +2751,7 @@ Finish reconnaissance?</translation>
         <translation>Too many points</translation>
     </message>
     <message>
-        <location line="+129"/>
+        <location line="+145"/>
         <source>Режим: за командою оператора</source>
         <translation>Mode: on operator command</translation>
     </message>
@@ -2688,6 +2882,49 @@ Finish reconnaissance?</translation>
         <location line="+6"/>
         <source>Центрувати на точці</source>
         <translation>Center on point</translation>
+    </message>
+</context>
+<context>
+    <name>PaedTrend</name>
+    <message>
+        <location filename="../ui/modules/devices/paedtrend.cpp" line="+38"/>
+        <source>Натисніть — сховати графіки польоту</source>
+        <translation>Click — hide flight charts</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Натисніть — показати графіки польоту</source>
+        <translation>Click — show flight charts</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>▴ сховати</source>
+        <translation>▴ hide</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>▾ графіки</source>
+        <translation>▾ charts</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>немає даних</source>
+        <translation>no data</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <source>макс %1</source>
+        <translation>max %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 хв</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 с</source>
+        <translation>%1 s</translation>
     </message>
 </context>
 <context>
@@ -2882,6 +3119,215 @@ Finish reconnaissance?</translation>
         <location line="+0"/>
         <source>помилка</source>
         <translation>error</translation>
+    </message>
+</context>
+<context>
+    <name>ReconInfo</name>
+    <message>
+        <location filename="../ui/modules/devices/reconinfo.ui" line="+14"/>
+        <location line="+15"/>
+        <source>Дані розвідки</source>
+        <translation>Reconnaissance data</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="+129"/>
+        <source>немає даних</source>
+        <translation>no data</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Режим логера і режим розвідки</source>
+        <translation>Logger mode and reconnaissance mode</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Режим: —</source>
+        <translation>Mode: —</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Час від початку поточного польоту</source>
+        <translation>Time since the start of the current flight</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="-4"/>
+        <source>Тривалість: —</source>
+        <translation>Duration: —</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Дрон в області розвідки чи поза нею (за останньою точкою маршруту)</source>
+        <translation>Whether the drone is inside the reconnaissance area (by the last route point)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Стан: —</source>
+        <translation>State: —</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Відстань від останньої точки вимірювання до поточного положення дрона</source>
+        <translation>Distance from the last measurement point to the current drone position</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="+56"/>
+        <source>Від попередньої: —</source>
+        <translation>From previous: —</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Висота за LIDAR з останнього вимірювання</source>
+        <translation>LIDAR height from the last measurement</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="+4"/>
+        <source>Висота: —</source>
+        <translation>Height: —</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Вимірювань у поточному польоті</source>
+        <translation>Measurements in the current flight</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Вимірювань: 0</source>
+        <translation>Measurements: 0</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>GPS:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>немає координат</source>
+        <translation>no coordinates</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Скопіювати координати</source>
+        <translation>Copy coordinates</translation>
+    </message>
+    <message>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="-145"/>
+        <source>Координати збережено в буфер</source>
+        <translation>Coordinates saved to clipboard</translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>Тривалість: %1</source>
+        <translation>Duration: %1</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>%1 с тому</source>
+        <translation>%1 s ago</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 хв тому</source>
+        <translation>%1 min ago</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 год тому</source>
+        <translation>%1 h ago</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>перевірка</source>
+        <translation>check</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>очікування</source>
+        <translation>waiting</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>розвідка</source>
+        <translation>reconnaissance</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>повернення</source>
+        <translation>return</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>аварія</source>
+        <translation>emergency</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>за командою</source>
+        <translation>on command</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>за часом</source>
+        <translation>by time</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>за відстанню</source>
+        <translation>by distance</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>набір спектра</source>
+        <translation>spectrum acquisition</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Режим: %1</source>
+        <translation>Mode: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Режим: %1 · %2</source>
+        <translation>Mode: %1 · %2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>радіомовчання</source>
+        <translation>radio silence</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>в області</source>
+        <translation>in the area</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>поза областю</source>
+        <translation>out of the area</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+1"/>
+        <source>Стан: %1</source>
+        <translation>State: %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Від попередньої: %1 м</source>
+        <translation>From previous: %1 m</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Висота: %1 м</source>
+        <translation>Height: %1 m</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Вимірювань: %1</source>
+        <translation>Measurements: %1</translation>
     </message>
 </context>
 <context>
@@ -4294,13 +4740,13 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
 <context>
     <name>SpectrumView</name>
     <message>
-        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+39"/>
-        <location line="+346"/>
+        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+40"/>
+        <location line="+353"/>
         <source>Спектр</source>
         <translation>Spectrum</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-339"/>
         <source>Логарифмічна шкала</source>
         <translation>Logarithmic scale</translation>
     </message>
@@ -4315,7 +4761,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Clear</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+18"/>
         <source>Водоспад</source>
         <translation>Waterfall</translation>
     </message>
@@ -4335,7 +4781,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Compare with:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+25"/>
         <source>Канали: від</source>
         <translation>Channels: from</translation>
     </message>
@@ -4345,7 +4791,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>to</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+162"/>
         <source>№%1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4822,21 +5268,26 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Whole flight</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+19"/>
+        <location line="+7"/>
+        <location line="+20"/>
         <source>ПАЕД</source>
         <translation>Dose rate</translation>
     </message>
     <message>
-        <location line="-18"/>
-        <location line="+22"/>
+        <location line="-19"/>
+        <location line="+23"/>
         <source>Висота</source>
         <translation>Height</translation>
     </message>
     <message>
-        <location line="-21"/>
+        <location line="-22"/>
         <source>Акумулятор</source>
         <translation>Battery</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Лог. шкала</source>
+        <translation>Log scale</translation>
     </message>
     <message>
         <location line="+1"/>

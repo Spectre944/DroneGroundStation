@@ -285,6 +285,7 @@ void MainWindow::setupCore()
         core->applySettings(s);
         mapWidget->setDoseThresholds(s.warnLevel, s.alarmLevel);
         instrumentsPage->timeSeriesView()->setThresholds(s.warnLevel, s.alarmLevel);
+        instrumentsPage->bdbg()->setThresholds(s.warnLevel, s.alarmLevel);
     });
 
     // ---- страница «Розвідка» (Р2-3): область, проверка ядром, ID04 ----
@@ -424,6 +425,30 @@ void MainWindow::setupCore()
         connect(spectrum, &SpectrumView::spectrumShown, mapWidget, &MapWidget::selectSpectrum);
     }
 
+    // ---- карточки «Прилади»: сводка полёта и БДБГ-15С (живые данные) ----
+    ReconInfo *recon = instrumentsPage->reconInfo();
+    connect(core, &DroneCore::routePoint,          recon, &ReconInfo::onRoutePoint);
+    connect(core, &DroneCore::measurement,         recon, &ReconInfo::onMeasurement);
+    connect(core, &DroneCore::loggerStatusChanged, recon, &ReconInfo::onLoggerStatus);
+    connect(core, &DroneCore::sessionStarted,      recon, &ReconInfo::onSessionStarted);
+    connect(core, &DroneCore::sessionFinished,     recon, &ReconInfo::onSessionFinished);
+    BdbgWidget *bdbg = instrumentsPage->bdbg();
+    connect(core, &DroneCore::measurement,         bdbg, &BdbgWidget::onMeasurement);
+    connect(core, &DroneCore::loggerStatusChanged, bdbg, &BdbgWidget::onLoggerStatus);
+
+    // Точки текущего полёта: таблица ↔ карта
+    FlightPoints *points = instrumentsPage->flightPoints();
+    connect(core, &DroneCore::measurement,    points, &FlightPoints::onMeasurement);
+    connect(core, &DroneCore::sessionStarted, points, &FlightPoints::clear);
+    connect(points, &FlightPoints::pointSelected, mapWidget, &MapWidget::selectLiveMeasurement);
+    connect(mapWidget, &MapWidget::measurementClicked, this, [this, points](qint64, int index) {
+        if (mapWidget->isViewingSession())
+            return;
+        const Measurement m = mapWidget->liveMeasurement(index);
+        if (m.time.isValid())
+            points->selectByTime(m.time);
+    });
+
     // ---- графики по времени полёта (Р2-9): текущий — живые измерения, прошлый — по запросу ----
     TimeSeriesView *series = instrumentsPage->timeSeriesView();
     connect(core, &DroneCore::measurement,     series, &TimeSeriesView::appendLive);
@@ -529,6 +554,7 @@ void MainWindow::setupCore()
     const CoreSettings settings = settingsPage->coreSettings();     // из файла настроек (Р2-5)
     mapWidget->setDoseThresholds(settings.warnLevel, settings.alarmLevel);
     instrumentsPage->timeSeriesView()->setThresholds(settings.warnLevel, settings.alarmLevel);
+    instrumentsPage->bdbg()->setThresholds(settings.warnLevel, settings.alarmLevel);
     core->applySettings(settings);
 
     // Порт — тот, что выбрали в прошлый раз (Р2-1). Его нет в системе — не открываем, сообщаем

@@ -4,6 +4,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QGridLayout>
 #include <QStackedWidget>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -42,18 +43,17 @@ SpectrumView::SpectrumView(QWidget *parent)
     tf.setPointSizeF(tf.pointSizeF() * 1.15);
     m_title->setFont(tf);
     m_state = new QLabel(this);
-    head->addWidget(m_title);
+    // длинные заголовок и состояние переносятся — страница «Прилади» узкая, не шире панели
+    m_title->setWordWrap(true);
+    m_state->setWordWrap(true);
+    head->addWidget(m_title, 1);
     head->addSpacing(8);
-    head->addWidget(m_state);
-    head->addStretch(1);
+    head->addWidget(m_state, 1);
+    lay->addLayout(head);
 
     m_log = new QCheckBox(tr("Логарифмічна шкала"), this);
     m_reset = new QPushButton(tr("Скинути масштаб"), this);
     m_clear = new QPushButton(tr("Очистити"), this);
-    head->addWidget(m_log);
-    head->addWidget(m_reset);
-    head->addWidget(m_clear);
-    lay->addLayout(head);
 
     m_progress = new QProgressBar(this);
     m_progress->setTextVisible(false);
@@ -63,24 +63,24 @@ SpectrumView::SpectrumView(QWidget *parent)
     lay->addWidget(m_progress);
 
     // ---- спектры полёта (Р2-14): выбор, сравнение, водопад ----
-    auto *pickRow = new QHBoxLayout();
+    // две строки и короткие списки — страница «Прилади» узкая, не шире панели
+    auto *pickGrid = new QGridLayout();
     m_pick = new QComboBox(this);
-    m_pick->setMinimumContentsLength(28);
+    m_pick->setMinimumContentsLength(12);
     m_pick->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     m_cmp = new QComboBox(this);
-    m_cmp->setMinimumContentsLength(20);
+    m_cmp->setMinimumContentsLength(12);
     m_cmp->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     m_wfButton = new QPushButton(tr("Водоспад"), this);
     m_wfButton->setCheckable(true);
     m_wfButton->setToolTip(tr("Порції набору за часом (зверху вниз) × канали"));
-    pickRow->addWidget(new QLabel(tr("Спектр:"), this));
-    pickRow->addWidget(m_pick, 2);
-    pickRow->addSpacing(8);
-    pickRow->addWidget(new QLabel(tr("Порівняти з:"), this));
-    pickRow->addWidget(m_cmp, 1);
-    pickRow->addSpacing(8);
-    pickRow->addWidget(m_wfButton);
-    lay->addLayout(pickRow);
+    pickGrid->addWidget(new QLabel(tr("Спектр:"), this), 0, 0);
+    pickGrid->addWidget(m_pick, 0, 1);
+    pickGrid->addWidget(m_wfButton, 0, 2);
+    pickGrid->addWidget(new QLabel(tr("Порівняти з:"), this), 1, 0);
+    pickGrid->addWidget(m_cmp, 1, 1, 1, 2);
+    pickGrid->setColumnStretch(1, 1);
+    lay->addLayout(pickGrid);
 
     m_liveHint = new QLabel(this);
     m_liveHint->setWordWrap(true);
@@ -108,6 +108,14 @@ SpectrumView::SpectrumView(QWidget *parent)
     range->addWidget(m_to);
     range->addStretch(1);
     lay->addLayout(range);
+
+    // шкала и кнопки — отдельной строкой под диапазоном каналов
+    auto *tools = new QHBoxLayout();
+    tools->addWidget(m_log);
+    tools->addStretch(1);
+    tools->addWidget(m_reset);
+    tools->addWidget(m_clear);
+    lay->addLayout(tools);
 
     m_timer = new QTimer(this);
     m_timer->setInterval(1000);
