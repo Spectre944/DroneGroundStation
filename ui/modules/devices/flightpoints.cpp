@@ -33,7 +33,7 @@ FlightPoints::FlightPoints(QWidget *parent)
     m_view->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_view->setSelectionMode(QAbstractItemView::SingleSelection);
     m_view->setWordWrap(false);
-    m_view->setMinimumHeight(260);
+    m_view->setMinimumHeight(500);
     lay->addWidget(m_view, 1);
 
     connect(m_control, &TableControl::clearRequested, this, &FlightPoints::clear);

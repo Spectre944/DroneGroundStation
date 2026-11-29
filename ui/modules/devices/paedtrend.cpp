@@ -1,5 +1,6 @@
 #include "paedtrend.h"
 
+#include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
 
@@ -27,6 +28,33 @@ PaedTrend::PaedTrend(QWidget *parent)
     : QWidget(parent)
 {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    setCursor(Qt::PointingHandCursor);
+    setExpanded(false);
+}
+
+void PaedTrend::setExpanded(bool on)
+{
+    m_expanded = on;
+    setToolTip(on ? tr("Натисніть — сховати графіки польоту") : tr("Натисніть — показати графіки польоту"));
+    update();
+}
+
+void PaedTrend::mouseReleaseEvent(QMouseEvent *e)
+{
+    if (e->button() == Qt::LeftButton && rect().contains(e->pos()))
+        emit clicked();
+}
+
+void PaedTrend::enterEvent(QEnterEvent *)
+{
+    m_hover = true;
+    update();
+}
+
+void PaedTrend::leaveEvent(QEvent *)
+{
+    m_hover = false;
+    update();
 }
 
 void PaedTrend::append(const QDateTime &time, double paed)
@@ -80,7 +108,8 @@ void PaedTrend::paintEvent(QPaintEvent *)
     const QColor muted = mix(base, text, 0.55);
 
     const QRectF frame = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
-    p.setPen(QPen(mix(base, text, 0.15), 1));
+    // рамка ярче при наведении и когда полный график открыт — видно, что это кнопка
+    p.setPen(QPen(m_expanded || m_hover ? StatusColor::info() : mix(base, text, 0.15), 1));
     p.setBrush(base);
     p.drawRoundedRect(frame, 6, 6);
 
@@ -88,6 +117,11 @@ void PaedTrend::paintEvent(QPaintEvent *)
     sf.setPointSizeF(qMax(7.0, sf.pointSizeF() - 1.5));
     p.setFont(sf);
     const QFontMetricsF fm(sf);
+
+    // «▾ графіки» / «▴ сховати» — справа сверху
+    const QString hint = m_expanded ? tr("▴ сховати") : tr("▾ графіки");
+    p.setPen(m_hover || m_expanded ? StatusColor::info() : muted);
+    p.drawText(QPointF(frame.right() - 6 - fm.horizontalAdvance(hint), frame.top() + fm.ascent() + 2), hint);
 
     if (m_points.isEmpty()) {
         p.setPen(muted);

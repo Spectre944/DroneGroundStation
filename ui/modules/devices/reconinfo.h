@@ -14,6 +14,9 @@
              Вимірювань      — в текущем полёте;
              GPS             — координаты дрона + «скопіювати» («WGS84:ш,д/», как в РХБ).
            «Прилад GPS» из РХБ убран: источник GPS один — логгер.
+           Журнал событий (EventLog) — часть карточки, под сводкой (widgetLog):
+           сводка и журнал — одно целое, как в РХБ. Данные в журнал подаёт MainWindow
+           через eventLog().
            Данные — только живые (по радио); импорт SD сводку не трогает.
 */
 
@@ -23,6 +26,7 @@
 #include "backend/classes/core_types.h"
 
 namespace Ui { class ReconInfo; }
+class EventLog;
 class QTimer;
 
 class ReconInfo : public QWidget
@@ -31,6 +35,8 @@ class ReconInfo : public QWidget
 public:
     explicit ReconInfo(QWidget *parent = nullptr);
     ~ReconInfo() override;
+
+    EventLog *eventLog() const { return m_log; }    ///< журнал событий внутри карточки
 
 public slots:
     void onRoutePoint(const RoutePoint &p);
@@ -49,6 +55,7 @@ private:
 
     Ui::ReconInfo *ui;
     QTimer *m_timer = nullptr;
+    EventLog *m_log = nullptr;
 
     LoggerStatus m_status;
     QDateTime m_flightStart;            ///< начало текущего полёта; пусто — полёта нет

@@ -9,6 +9,8 @@
            «тривога» (если линия до них дотягивает), точка последнего значения цветом
            уровня и подписи «макс» и окна времени в углах.
            Шкала Y — от 0 до максимума в окне (с запасом), чтобы фон и пики читались сразу.
+           Щелчок — clicked(): страница «Прилади» показывает / скрывает полный «Графіки польоту»;
+           в правом верхнем углу — «▾ графіки» / «▴ сховати».
 */
 
 #include <QDateTime>
@@ -25,12 +27,21 @@ public:
     void clear();
     void setThresholds(double warn, double alarm);
     void setWindowS(int seconds);                       ///< ширина окна, с
+    void setExpanded(bool on);                          ///< полный график открыт — значок «▴»
+
+signals:
+    void clicked();                                     ///< щелчок — показать / скрыть полный график
+
+public:
 
     QSize sizeHint() const override { return QSize(220, 70); }
     QSize minimumSizeHint() const override { return QSize(120, 50); }
 
 protected:
     void paintEvent(QPaintEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
+    void enterEvent(QEnterEvent *e) override;
+    void leaveEvent(QEvent *e) override;
 
 private:
     struct Point { qint64 t; double v; };
@@ -40,6 +51,8 @@ private:
     int    m_windowS = 600;
     double m_warn = 0;
     double m_alarm = 0;
+    bool   m_expanded = false;
+    bool   m_hover = false;
 };
 
 #endif // PAEDTREND_H

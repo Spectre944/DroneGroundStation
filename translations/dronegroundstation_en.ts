@@ -146,7 +146,7 @@
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+120"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+126"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -162,7 +162,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-85"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-90"/>
         <source>Статистична похибка БДБГ: логер її не передає (ID22) — відкрите питання</source>
         <translation>BDBG statistical error: the logger does not transmit it (ID22) — open question</translation>
     </message>
@@ -172,7 +172,7 @@
         <translation>error: —</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+39"/>
         <source>ПАЕД на висоті польоту: %1</source>
         <translation>Dose rate at flight height: %1</translation>
     </message>
@@ -2887,7 +2887,27 @@ Finish reconnaissance?</translation>
 <context>
     <name>PaedTrend</name>
     <message>
-        <location filename="../ui/modules/devices/paedtrend.cpp" line="+94"/>
+        <location filename="../ui/modules/devices/paedtrend.cpp" line="+38"/>
+        <source>Натисніть — сховати графіки польоту</source>
+        <translation>Click — hide flight charts</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Натисніть — показати графіки польоту</source>
+        <translation>Click — show flight charts</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>▴ сховати</source>
+        <translation>▴ hide</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>▾ графіки</source>
+        <translation>▾ charts</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -3111,7 +3131,7 @@ Finish reconnaissance?</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../ui/modules/devices/reconinfo.cpp" line="+120"/>
+        <location filename="../ui/modules/devices/reconinfo.cpp" line="+129"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>

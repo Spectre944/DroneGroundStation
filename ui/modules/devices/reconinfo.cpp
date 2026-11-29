@@ -10,6 +10,9 @@
 #include "backend/utilities/utilities.h"
 #include "ui/modules/indicatorPanel/indicatoritem.h"   // StatusColor
 #include "ui/modules/notifier/notifier.h"
+#include "ui/modules/eventLog/eventlog.h"
+
+#include <QVBoxLayout>
 
 ReconInfo::ReconInfo(QWidget *parent)
     : QWidget(parent)
@@ -22,6 +25,12 @@ ReconInfo::ReconInfo(QWidget *parent)
     ui->labelName->setFont(title);
     ui->labelIcon->setFixedSize(22, 22);
     ui->lineEditGPS->setFont(QFont(QStringLiteral("Consolas")));
+
+    // журнал событий — внутри карточки, под сводкой
+    auto *logLay = new QVBoxLayout(ui->widgetLog);
+    logLay->setContentsMargins(0, 4, 0, 0);
+    m_log = new EventLog(ui->widgetLog);
+    logLay->addWidget(m_log);
 
     connect(ui->pushButtonGPSCopy, &QPushButton::clicked, this, [this] {
         if (!m_hasPos)

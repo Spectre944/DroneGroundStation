@@ -38,6 +38,10 @@ public slots:
     void onLoggerStatus(const LoggerStatus &status);
     void setThresholds(double warn, double alarm);
     void clear();                       ///< новый полёт
+    void setTrendExpanded(bool on);     ///< полный график открыт — отметка на мини-графике
+
+signals:
+    void trendClicked();                ///< щелчок по мини-графику
 
 protected:
     void changeEvent(QEvent *e) override;

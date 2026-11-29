@@ -27,6 +27,7 @@ BdbgWidget::BdbgWidget(QWidget *parent)
     lay->setContentsMargins(0, 0, 0, 0);
     m_trend = new PaedTrend(ui->widget_time_graph);
     lay->addWidget(m_trend);
+    connect(m_trend, &PaedTrend::clicked, this, &BdbgWidget::trendClicked);
     ui->gridLayout_3->setColumnStretch(0, 0);
     ui->gridLayout_3->setColumnStretch(1, 1);
     ui->widget_time_graph->setMinimumHeight(80);
@@ -56,6 +57,11 @@ void BdbgWidget::clear()
     ui->label_static_error->setText(tr("похибка: —"));
     updateAge();
     updateIcon();
+}
+
+void BdbgWidget::setTrendExpanded(bool on)
+{
+    m_trend->setExpanded(on);
 }
 
 void BdbgWidget::setThresholds(double warn, double alarm)
