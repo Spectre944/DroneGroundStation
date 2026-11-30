@@ -146,7 +146,7 @@
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+133"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+151"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -162,7 +162,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-90"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-101"/>
         <source>Статистична похибка БДБГ: логер її не передає (ID22) — відкрите питання</source>
         <translation>BDBG statistical error: the logger does not transmit it (ID22) — open question</translation>
     </message>
@@ -172,7 +172,7 @@
         <translation>error: —</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+50"/>
         <source>ПАЕД на висоті польоту: %1</source>
         <translation>Dose rate at flight height: %1</translation>
     </message>
@@ -2553,7 +2553,7 @@ Finish reconnaissance?</translation>
         <translation>Reconnaissance not finished</translation>
     </message>
     <message>
-        <location line="+128"/>
+        <location line="+131"/>
         <source>Експорт CSV — збережено</source>
         <translation>CSV export — saved</translation>
     </message>
@@ -2882,6 +2882,34 @@ Finish reconnaissance?</translation>
         <location line="+6"/>
         <source>Центрувати на точці</source>
         <translation>Center on point</translation>
+    </message>
+</context>
+<context>
+    <name>MiniSpectrum</name>
+    <message>
+        <location filename="../ui/modules/devices/minispectrum.cpp" line="+47"/>
+        <source>Натисніть — сховати спектр</source>
+        <translation>Click — hide spectrum</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Натисніть — показати спектр</source>
+        <translation>Click — show spectrum</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>▴ сховати</source>
+        <translation>▴ hide</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>▾ спектр</source>
+        <translation>▾ spectrum</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>немає спектра</source>
+        <translation>no spectrum</translation>
     </message>
 </context>
 <context>

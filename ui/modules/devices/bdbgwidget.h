@@ -6,7 +6,9 @@
     @brief Карточка прибора БДБГ-15С на странице «Прилади»: текущая ПАЕД, мини-график, давность данных.
     @note  Форма — bdbgwidget.ui (набросок Никиты): значок и название, «N с тому»,
            крупно «ПАЕД  X мкЗв/год», под ними — строка статистической погрешности,
-           справа — мини-график ПАЕД (PaedTrend) за последние 10 минут.
+           справа — мини-график ПАЕД (PaedTrend) за последние 10 минут и под ним мини-спектр
+           (MiniSpectrum, контур идущего спектра); щелчок по каждому раскрывает полный
+           график / окно спектра на странице.
            Данные — живые измерения (DroneCore::measurement → onMeasurement); точки
            из импорта SD карточку не трогают — это не текущее показание.
            ПАЕД показывается как её выдаёт прибор (на высоте полёта); цвет — по порогам
@@ -24,6 +26,7 @@
 
 namespace Ui { class BdbgWidget; }
 class PaedTrend;
+class MiniSpectrum;
 class QTimer;
 
 class BdbgWidget : public QWidget
@@ -39,9 +42,12 @@ public slots:
     void setThresholds(double warn, double alarm);
     void clear();                       ///< новый полёт
     void setTrendExpanded(bool on);     ///< полный график открыт — отметка на мини-графике
+    void setSpectrumExpanded(bool on);  ///< полное окно спектра открыто — отметка на мини-спектре
+    void setSpectrum(const Spectrum &s);///< живой набор → мини-спектр
 
 signals:
     void trendClicked();                ///< щелчок по мини-графику
+    void spectrumClicked();             ///< щелчок по мини-спектру
 
 protected:
     void changeEvent(QEvent *e) override;
@@ -53,6 +59,7 @@ private:
 
     Ui::BdbgWidget *ui;
     PaedTrend *m_trend = nullptr;
+    MiniSpectrum *m_spectrum = nullptr;
     QTimer    *m_ageTimer = nullptr;
     QDateTime  m_lastRx;                ///< когда пришло последнее измерение (часы ПК)
     DeviceCheck m_check = DeviceCheck::NotChecked;

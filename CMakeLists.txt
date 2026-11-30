@@ -36,6 +36,7 @@ qt_add_executable(DroneGroundStation
     ui/pages/database/databasepage.cpp ui/pages/database/databasepage.h ui/pages/database/databasepage.ui ui/pages/device/devicepage.cpp ui/pages/device/devicepage.h ui/pages/device/devicepage.ui ui/pages/instruments/instrumentspage.cpp ui/pages/instruments/instrumentspage.h ui/pages/instruments/instrumentspage.ui ui/pages/recon/reconpage.cpp ui/pages/recon/reconpage.h ui/pages/recon/reconpage.ui ui/pages/recon/reconparams.h ui/pages/settings/settingspage.cpp ui/pages/settings/settingspage.h ui/pages/settings/settingspage.ui
     ui/modules/devices/bdbgwidget.cpp ui/modules/devices/bdbgwidget.h ui/modules/devices/bdbgwidget.ui
     ui/modules/devices/paedtrend.cpp ui/modules/devices/paedtrend.h
+    ui/modules/devices/minispectrum.cpp ui/modules/devices/minispectrum.h
     ui/modules/theme/thememanager.cpp ui/modules/theme/thememanager.h
     ui/modules/devices/flightpoints.cpp ui/modules/devices/flightpoints.h
     ui/modules/devices/reconinfo.cpp ui/modules/devices/reconinfo.h ui/modules/devices/reconinfo.ui
