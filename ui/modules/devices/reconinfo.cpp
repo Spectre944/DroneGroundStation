@@ -11,6 +11,7 @@
 #include "ui/modules/indicatorPanel/indicatoritem.h"   // StatusColor
 #include "ui/modules/notifier/notifier.h"
 #include "ui/modules/eventLog/eventlog.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QVBoxLayout>
 
@@ -23,8 +24,10 @@ ReconInfo::ReconInfo(QWidget *parent)
     QFont title = ui->labelName->font();
     title.setBold(true);
     ui->labelName->setFont(title);
+    ThemeManager::setRole(ui->labelName, "md");
+    ThemeManager::setRole(ui->labelLastUpdate, "xs", "secondary");
     ui->labelIcon->setFixedSize(22, 22);
-    ui->lineEditGPS->setFont(QFont(QStringLiteral("Consolas")));
+    ThemeManager::setMono(ui->lineEditGPS);
 
     // журнал событий — внутри карточки, под сводкой
     auto *logLay = new QVBoxLayout(ui->widgetLog);

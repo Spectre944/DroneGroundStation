@@ -1,4 +1,5 @@
 #include "csvexport.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -52,7 +53,7 @@ CsvExportWindow::CsvExportWindow(QWidget *parent)
     m_model = new StickyTableModel(this);
     m_view = new StickyTableView(this);
     m_view->setModel(m_model);
-    m_view->setFont(QFont("Consolas"));
+    ThemeManager::setMono(m_view);
     m_view->setAlternatingRowColors(true);
     m_view->setSelectionMode(QAbstractItemView::NoSelection);
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -76,7 +77,7 @@ CsvExportWindow::CsvExportWindow(QWidget *parent)
     pl->addWidget(m_spectra, 1, 0);
     pl->addWidget(m_events, 1, 1);
     auto *hint = new QLabel(tr("Формат (роздільник, мова заголовків) — «Налаштування → Експорт CSV»"), partsBox);
-    hint->setStyleSheet(QStringLiteral("color:%1").arg(StatusColor::muted().name()));
+    ThemeManager::setRole(hint, "sm", "secondary");
     hint->setWordWrap(true);
     pl->addWidget(hint, 2, 0, 1, 2);
     root->addWidget(partsBox);

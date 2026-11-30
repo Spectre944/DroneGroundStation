@@ -9,6 +9,7 @@
 
 #include "backend/utilities/utilities.h"
 #include "ui/modules/indicatorPanel/indicatoritem.h"   // StatusColor
+#include "ui/modules/theme/thememanager.h"
 
 BdbgWidget::BdbgWidget(QWidget *parent)
     : QWidget(parent)
@@ -16,9 +17,15 @@ BdbgWidget::BdbgWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // размеры текста — ролями стиля (ThemeManager): заголовок, крупное показание, мелкие подписи
     QFont title = ui->label_2->font();
     title.setBold(true);
     ui->label_2->setFont(title);
+    ThemeManager::setRole(ui->label_2, "md");
+    ThemeManager::setRole(ui->label, "xl");
+    ThemeManager::setRole(ui->label_bdbg_paed, "xl");
+    ThemeManager::setRole(ui->label_last_update, "xs", "secondary");
+    ThemeManager::setRole(ui->label_static_error, "sm", "secondary");
     ui->label_icon->setFixedSize(22, 22);
     ui->label_bdbg_paed->setTextFormat(Qt::RichText);
 

@@ -1,4 +1,5 @@
 #include "flightpoints.h"
+#include "ui/modules/theme/thememanager.h"
 
 #include <QHeaderView>
 #include <QItemSelectionModel>
@@ -26,7 +27,7 @@ FlightPoints::FlightPoints(QWidget *parent)
 
     m_view = new StickyTableView(this);
     m_view->setModel(m_model);
-    m_view->setFont(QFont(QStringLiteral("Consolas")));
+    ThemeManager::setMono(m_view);
     m_view->setTabKeyNavigation(false);
     m_view->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);

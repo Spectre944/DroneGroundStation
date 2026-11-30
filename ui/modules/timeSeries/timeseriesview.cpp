@@ -1,4 +1,5 @@
 #include "timeseriesview.h"
+#include "ui/modules/theme/thememanager.h"
 #include "timeseriesplot.h"
 
 #include <QButtonGroup>
@@ -30,9 +31,10 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
     auto *title = new QLabel(tr("Графіки польоту"), this);
     QFont tf = title->font();
     tf.setBold(true);
-    tf.setPointSizeF(tf.pointSizeF() * 1.15);
     title->setFont(tf);
     m_source = new QLabel(this);
+    ThemeManager::setRole(title, "lg");             // размеры — ролями стиля
+    ThemeManager::setRole(m_source, "sm");
     m_source->setWordWrap(true);
     head->addWidget(title);
     head->addStretch(1);

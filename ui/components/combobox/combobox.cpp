@@ -28,11 +28,16 @@ ComboBoxUnits::ComboBoxUnits(QWidget *parent)
     units = new QLabel();
 
     units->setText("");
-    units->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    // подпись единиц — только справа и прозрачная: при таблице стилей метка на всю ширину
+    // закрывала выбранное значение
+    units->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
+    units->setAttribute(Qt::WA_TransparentForMouseEvents);
+    units->setAttribute(Qt::WA_TranslucentBackground);
 
     hSpacer = new QSpacerItem(15, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
-    units->setAlignment(Qt::AlignRight);
+    units->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
+    hLayout->addStretch(1);
     hLayout->addWidget(units);
     hLayout->addItem(hSpacer);
 

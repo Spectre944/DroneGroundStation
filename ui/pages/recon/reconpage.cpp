@@ -1,4 +1,5 @@
 #include "reconpage.h"
+#include "ui/modules/theme/thememanager.h"
 #include "ui_reconpage.h"
 
 #include <QDateTime>
@@ -45,7 +46,7 @@ ReconPage::ReconPage(QWidget *parent) :
 
     ui->textEditCoordinates->setCoordinatesMode(TextEditCoordinates::CoordinatesMode::Area);
     ui->textEditCoordinates->setWindowDesription(tr("Вершини області (3–20)"));
-    ui->labelDefaults->setProperty("textRole", "secondary");
+    ThemeManager::setRole(ui->labelDefaults, "sm", "secondary");
     ui->pushButtonSimplify->setText(tr("Спростити до %1 вершин").arg(CoreConst::AreaMaxVertices));
     ui->pushButtonSimplify->hide();
 

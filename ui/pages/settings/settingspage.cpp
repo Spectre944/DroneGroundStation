@@ -617,12 +617,14 @@ void SettingsPage::connections()
         });
     });
 
-    connect(ui->fontSizeMod, &SettingsFieldCombobox::currentIndexChanged, this, [this]() {
+    // Размер текста — только по выбору пользователя (activated): программная установка
+    // значения при загрузке настроек не должна спрашивать «застосувати стиль»
+    connect(ui->fontSizeMod, &SettingsFieldCombobox::activated, this, [this]() {
         Settings::instance().setValue(KEY_FONT_SIZE, ui->fontSizeMod->getValue());
         Settings::instance().saveSettings();
         emit styleChangeRequested(-1);
     });
-    connect(ui->fontDeltaSize, &SettingsFieldCombobox::currentIndexChanged, this, [this]() {
+    connect(ui->fontDeltaSize, &SettingsFieldCombobox::activated, this, [this]() {
         Settings::instance().setValue(KEY_FONT_DELTA, ui->fontDeltaSize->getValue());
         Settings::instance().saveSettings();
         emit styleChangeRequested(-1);
@@ -738,8 +740,11 @@ void SettingsPage::updateSettings()
 {
     Settings &settings = Settings::instance();
 
-    ui->fontSizeMod     ->setValue(settings.getValue(KEY_FONT_SIZE));
-    ui->fontDeltaSize   ->setValue(settings.getValue(KEY_FONT_DELTA));
+    // пусто в настройках — значения по умолчанию (как в ThemeManager): 12 и 2
+    const QString size  = settings.getValue(KEY_FONT_SIZE).toString();
+    const QString delta = settings.getValue(KEY_FONT_DELTA).toString();
+    ui->fontSizeMod     ->setValue(size.isEmpty()  ? QStringLiteral("12") : size);
+    ui->fontDeltaSize   ->setValue(delta.isEmpty() ? QStringLiteral("2")  : delta);
     ui->appTheme        ->setCurrentIndex(settings.getValue(KEY_APP_THEME).toInt());
 
     m_mapFilePath = settings.getValue(KEY_MAP_FILE).toString();
