@@ -2,8 +2,10 @@
 #include "ui/modules/theme/thememanager.h"
 #include "spectrumplot.h"
 #include "waterfallplot.h"
+#include "ui/components/card/cardheader.h"
 
-#include <QCheckBox>
+#include <QActionGroup>
+#include <QMenu>
 #include <QComboBox>
 #include <QGridLayout>
 #include <QStackedWidget>
@@ -11,9 +13,7 @@
 #include <QLabel>
 #include <QLocale>
 #include <QProgressBar>
-#include <QPushButton>
 #include <QSignalBlocker>
-#include <QSpinBox>
 #include <QTimer>
 #include <QVBoxLayout>
 
@@ -21,10 +21,6 @@
 
 namespace {
 
-QString mmss(qint64 s)
-{
-    return QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0'));
-}
 
 } // namespace
 
@@ -34,29 +30,46 @@ SpectrumView::SpectrumView(QWidget *parent)
 {
     auto *lay = new QVBoxLayout(this);
     lay->setContentsMargins(0, 0, 0, 0);
-    lay->setSpacing(6);
+    lay->setSpacing(8);
 
-    // ---- заголовок ----
-    auto *head = new QHBoxLayout();
-    m_title = new QLabel(tr("Спектр"), this);
-    QFont tf = m_title->font();
-    tf.setBold(true);
-    m_title->setFont(tf);
-    m_state = new QLabel(this);
-    ThemeManager::setRole(m_title, "lg");           // размеры — ролями стиля
-    ThemeManager::setRole(m_state, "sm");
-    // длинные заголовок и состояние переносятся — страница «Прилади» узкая, не шире панели
-    m_title->setWordWrap(true);
-    m_state->setWordWrap(true);
-    head->addWidget(m_title, 1);
-    head->addSpacing(8);
-    head->addWidget(m_state, 1);
-    lay->addLayout(head);
+    // ---- шапка: значок, «Спектр №N», состояние, меню «⋮» ----
+    m_header = new CardHeader(tr("Спектр"), QStringLiteral(":/icons/svg/bs5/bar-chart-line.svg"), this);
+    m_title = m_header->title();
+    m_state = m_header->state();
+    lay->addWidget(m_header);
 
-    m_log = new QCheckBox(tr("Логарифмічна шкала"), this);
-    m_reset = new QPushButton(tr("Скинути масштаб"), this);
-    m_clear = new QPushButton(tr("Очистити"), this);
+    // ---- выбор спектра полёта (Р2-14) ----
+    auto *pickRow = new QHBoxLayout();
+    pickRow->setSpacing(8);
+    m_pick = new QComboBox(this);
+    m_pick->setMinimumContentsLength(12);
+    m_pick->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    pickRow->addWidget(new QLabel(tr("Спектр:"), this));
+    pickRow->addWidget(m_pick, 1);
+    lay->addLayout(pickRow);
 
+    m_liveHint = new QLabel(this);
+    m_liveHint->setWordWrap(true);
+    m_liveHint->hide();
+    lay->addWidget(m_liveHint);
+
+    // ---- график / водопад; нет спектра — компактная заглушка ----
+    m_plot = new SpectrumPlot(this);
+    m_waterfall = new WaterfallPlot(this);
+    m_stack = new QStackedWidget(this);
+    m_stack->addWidget(m_plot);
+    m_stack->addWidget(m_waterfall);
+    m_stack->setMinimumHeight(320);
+    lay->addWidget(m_stack, 1);
+
+    m_empty = new QLabel(tr("Спектра ще немає — з'явиться з першою порцією набору"), this);
+    m_empty->setAlignment(Qt::AlignCenter);
+    m_empty->setMinimumHeight(80);
+    m_empty->setWordWrap(true);
+    ThemeManager::setRole(m_empty, "sm", "secondary");
+    lay->addWidget(m_empty);
+
+    // ход набора — прямо под графиком
     m_progress = new QProgressBar(this);
     m_progress->setTextVisible(false);
     m_progress->setFixedHeight(4);
@@ -64,93 +77,86 @@ SpectrumView::SpectrumView(QWidget *parent)
     m_progress->hide();
     lay->addWidget(m_progress);
 
-    // ---- спектры полёта (Р2-14): выбор, сравнение, водопад ----
-    // две строки и короткие списки — страница «Прилади» узкая, не шире панели
-    auto *pickGrid = new QGridLayout();
-    m_pick = new QComboBox(this);
-    m_pick->setMinimumContentsLength(12);
-    m_pick->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-    m_cmp = new QComboBox(this);
-    m_cmp->setMinimumContentsLength(12);
-    m_cmp->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-    m_wfButton = new QPushButton(tr("Водоспад"), this);
-    m_wfButton->setCheckable(true);
-    m_wfButton->setToolTip(tr("Порції набору за часом (зверху вниз) × канали"));
-    pickGrid->addWidget(new QLabel(tr("Спектр:"), this), 0, 0);
-    pickGrid->addWidget(m_pick, 0, 1);
-    pickGrid->addWidget(m_wfButton, 0, 2);
-    pickGrid->addWidget(new QLabel(tr("Порівняти з:"), this), 1, 0);
-    pickGrid->addWidget(m_cmp, 1, 1, 1, 2);
-    pickGrid->setColumnStretch(1, 1);
-    lay->addLayout(pickGrid);
-
-    m_liveHint = new QLabel(this);
-    m_liveHint->setWordWrap(true);
-    m_liveHint->hide();
-    lay->addWidget(m_liveHint);
-
-    // ---- график / водопад ----
-    m_plot = new SpectrumPlot(this);
-    m_waterfall = new WaterfallPlot(this);
-    m_stack = new QStackedWidget(this);
-    m_stack->addWidget(m_plot);
-    m_stack->addWidget(m_waterfall);
-    lay->addWidget(m_stack, 1);
-
-    // ---- диапазон каналов (вместо RangeSlider из QML) ----
-    auto *range = new QHBoxLayout();
-    m_from = new QSpinBox(this);
-    m_to = new QSpinBox(this);
-    m_from->setRange(0, CoreConst::SpectrumChannels - 1);
-    m_to->setRange(0, CoreConst::SpectrumChannels - 1);
-    m_to->setValue(CoreConst::SpectrumChannels - 1);
-    range->addWidget(new QLabel(tr("Канали: від"), this));
-    range->addWidget(m_from);
-    range->addWidget(new QLabel(tr("до"), this));
-    range->addWidget(m_to);
-    range->addStretch(1);
-    lay->addLayout(range);
-
-    // шкала и кнопки — отдельной строкой под диапазоном каналов
-    auto *tools = new QHBoxLayout();
-    tools->addWidget(m_log);
-    tools->addStretch(1);
-    tools->addWidget(m_reset);
-    tools->addWidget(m_clear);
-    lay->addLayout(tools);
+    // ---- меню «⋮»: всё, что было кнопками и галочками ----
+    m_menu = new QMenu(this);
+    m_wfAction = m_menu->addAction(tr("Водоспад"));
+    m_wfAction->setCheckable(true);
+    m_wfAction->setToolTip(tr("Порції набору за часом (зверху вниз) × канали"));
+    m_logAction = m_menu->addAction(tr("Логарифмічна шкала"));
+    m_logAction->setCheckable(true);
+    m_cmpMenu = m_menu->addMenu(tr("Порівняти з"));
+    m_menu->addSeparator();
+    QAction *reset = m_menu->addAction(tr("Скинути масштаб"));
+    QAction *clearAct = m_menu->addAction(tr("Очистити"));
+    m_header->setMenu(m_menu);
 
     m_timer = new QTimer(this);
     m_timer->setInterval(1000);
 
-    connect(m_log, &QCheckBox::toggled, m_plot, &SpectrumPlot::setLogScale);
-    connect(m_log, &QCheckBox::toggled, m_waterfall, &WaterfallPlot::setLogScale);
-    connect(m_wfButton, &QPushButton::toggled, this, [this](bool on) {
+    connect(m_logAction, &QAction::toggled, m_plot, &SpectrumPlot::setLogScale);
+    connect(m_logAction, &QAction::toggled, m_waterfall, &WaterfallPlot::setLogScale);
+    connect(m_wfAction, &QAction::toggled, this, [this](bool on) {
         m_stack->setCurrentWidget(on ? static_cast<QWidget *>(m_waterfall) : m_plot);
     });
     connect(m_pick, &QComboBox::activated, this, [this](int i) { pick(m_pick->itemData(i).toInt()); });
-    connect(m_cmp, &QComboBox::activated, this, [this](int i) {
-        const int k = m_cmp->itemData(i).toInt();
-        if (k == -1 && m_hasLive)
-            setOverlay(m_live);
-        else if (k >= 0 && k < m_list.size())
-            setOverlay(m_list[k]);
-        else
-            clearOverlay();
-    });
+    connect(m_cmpMenu, &QMenu::aboutToShow, this, &SpectrumView::fillCompareMenu);
     connect(m_plot, &SpectrumPlot::logScaleChanged, this, [this](bool on) {
-        const QSignalBlocker b(m_log);
-        m_log->setChecked(on);
+        const QSignalBlocker b(m_logAction);
+        m_logAction->setChecked(on);
+        m_waterfall->setLogScale(on);
     });
-    connect(m_reset, &QPushButton::clicked, m_plot, &SpectrumPlot::resetZoom);
-    connect(m_clear, &QPushButton::clicked, this, &SpectrumView::clear);
+    connect(reset, &QAction::triggered, m_plot, &SpectrumPlot::resetZoom);
+    connect(clearAct, &QAction::triggered, this, &SpectrumView::clear);
     connect(m_plot, &SpectrumPlot::xRangeChanged, this, &SpectrumView::onRangeChanged);
-    connect(m_from, &QSpinBox::editingFinished, this, &SpectrumView::onRangeEdited);
-    connect(m_to, &QSpinBox::editingFinished, this, &SpectrumView::onRangeEdited);
     connect(m_timer, &QTimer::timeout, this, &SpectrumView::tick);
 
-    m_waterfall->setLogScale(m_log->isChecked());
+    m_waterfall->setLogScale(m_logAction->isChecked());
     fillLists();
     updateHeader();
+    updateEmpty();
+}
+
+/**
+    @brief Подменю «Порівняти з»: без сравнения, законченные спектры полёта, идущий набор.
+*/
+void SpectrumView::fillCompareMenu()
+{
+    m_cmpMenu->clear();
+    auto *group = new QActionGroup(m_cmpMenu);
+    auto add = [&](const QString &text, int index) {
+        QAction *a = m_cmpMenu->addAction(text);
+        a->setCheckable(true);
+        a->setChecked(index == m_cmpIndex);
+        group->addAction(a);
+        connect(a, &QAction::triggered, this, [this, index] { compareWith(index); });
+    };
+    add(tr("Без порівняння"), -2);
+    for (int i = 0; i < m_list.size(); ++i)
+        add(itemText(m_list[i]), i);
+    if (!m_archive && m_hasLive && !m_live.info.finished)
+        add(tr("Поточний набір"), -1);
+}
+
+void SpectrumView::compareWith(int index)
+{
+    m_cmpIndex = index;
+    if (index == -1 && m_hasLive)
+        setOverlay(m_live);
+    else if (index >= 0 && index < m_list.size())
+        setOverlay(m_list[index]);
+    else {
+        m_cmpIndex = -2;
+        clearOverlay();
+    }
+}
+
+/**
+    @brief Нет спектра — вместо пустой сетки графика компактная строка (страница не растягивается).
+*/
+void SpectrumView::updateEmpty()
+{
+    m_stack->setVisible(m_has);
+    m_empty->setVisible(!m_has);
 }
 
 
@@ -280,21 +286,16 @@ QString SpectrumView::itemText(const Spectrum &s) const
 
 void SpectrumView::fillLists()
 {
-    const QSignalBlocker b1(m_pick), b2(m_cmp);
+    const QSignalBlocker b1(m_pick);
     m_pick->clear();
-    m_cmp->clear();
     if (!m_archive)
         m_pick->addItem(tr("Поточний (живий набір)"), -1);
     for (int i = 0; i < m_list.size(); ++i)
         m_pick->addItem(itemText(m_list[i]), i);
     if (m_pick->count() == 0)
         m_pick->addItem(tr("Спектрів у польоті немає"), -2);
-
-    m_cmp->addItem(tr("Без порівняння"), -2);
-    for (int i = 0; i < m_list.size(); ++i)
-        m_cmp->addItem(itemText(m_list[i]), i);
-    if (!m_archive && m_hasLive && !m_live.info.finished)
-        m_cmp->addItem(tr("Поточний набір"), -1);
+    if (m_cmpIndex >= m_list.size())
+        compareWith(-2);                // сравниваемый спектр ушёл из списка
 
     const int at = m_pick->findData(m_showing);
     if (at >= 0)
@@ -359,6 +360,7 @@ void SpectrumView::display(const Spectrum &s)
 
     updateHeader();
     updateInfo();
+    updateEmpty();
 }
 
 void SpectrumView::setOverlay(const Spectrum &s)
@@ -370,6 +372,7 @@ void SpectrumView::setOverlay(const Spectrum &s)
 
 void SpectrumView::clearOverlay()
 {
+    m_cmpIndex = -2;
     m_overlayNumber = 0;
     m_plot->clearOverlay();
     updateInfo();
@@ -384,6 +387,7 @@ void SpectrumView::clear()
     m_plot->clear();
     m_waterfall->clear();
     updateHeader();
+    updateEmpty();
 }
 
 
@@ -410,14 +414,14 @@ void SpectrumView::updateHeader()
         return;
     }
 
+    // ход набора — полосой под графиком; время текстом не пишем
     const qint64 elapsed = m_seenAt.isValid() ? m_seenAt.secsTo(QDateTime::currentDateTimeUtc()) : 0;
+    m_state->setText(tr("йде набір"));
     if (i.setDurationS > 0) {
-        m_state->setText(tr("набір · %1 / %2").arg(mmss(elapsed), mmss(i.setDurationS)));
         m_progress->setValue(int(qMin<qint64>(1000, elapsed * 1000 / i.setDurationS)));
         m_progress->show();
     } else {
-        m_state->setText(tr("набір · %1 · до команди «Зупинити»").arg(mmss(elapsed)));
-        m_progress->hide();
+        m_progress->hide();             // до команды «Зупинити» — конца не знаем
     }
 }
 
@@ -473,16 +477,7 @@ void SpectrumView::tick()
 
 void SpectrumView::onRangeChanged(double from, double to)
 {
-    const QSignalBlocker b1(m_from), b2(m_to);
-    m_from->setValue(qMax(0, int(std::ceil(from))));
-    m_to->setValue(qMin(CoreConst::SpectrumChannels - 1, int(std::floor(to))));
-    m_waterfall->setChannelRange(m_from->value(), m_to->value());
-}
-
-void SpectrumView::onRangeEdited()
-{
-    int a = m_from->value(), b = m_to->value();
-    if (b - a < 4)
-        b = qMin(CoreConst::SpectrumChannels - 1, a + 4);
-    m_plot->setXRange(a - 0.5, b + 0.5);
+    // диапазон каналов графика → «водопад» (поля «від / до» убраны: масштаб — мышью на графике)
+    m_waterfall->setChannelRange(qMax(0, int(std::ceil(from))),
+                                 qMin(CoreConst::SpectrumChannels - 1, int(std::floor(to))));
 }

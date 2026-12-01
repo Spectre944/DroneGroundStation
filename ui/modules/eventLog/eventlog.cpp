@@ -1,13 +1,12 @@
 #include "eventlog.h"
 #include "ui/modules/theme/thememanager.h"
 
-#include <QCheckBox>
 #include <QEvent>
 #include <QFontDatabase>
-#include <QHBoxLayout>
+#include <QAction>
+#include <QMenu>
 #include <QLocale>
 #include <QPlainTextEdit>
-#include <QPushButton>
 #include <QScrollBar>
 #include <QTextBlock>
 #include <QTextCursor>
@@ -16,6 +15,7 @@
 #include <algorithm>
 
 #include "ui/modules/indicatorPanel/indicatoritem.h"   // StatusColor
+#include "ui/components/card/cardheader.h"
 
 EventLog::EventLog(QWidget *parent)
     : QWidget(parent)
@@ -24,16 +24,18 @@ EventLog::EventLog(QWidget *parent)
     lay->setContentsMargins(0, 0, 0, 0);
     lay->setSpacing(4);
 
-    auto *bar = new QHBoxLayout();
-    bar->setContentsMargins(0, 0, 0, 0);
-    m_debugBox = new QCheckBox(tr("Налагодження"), this);
-    m_debugBox->setToolTip(tr("Показувати службові повідомлення логера ID70–ID84"));
-    auto *clearBtn = new QPushButton(tr("Очистити"), this);
-    clearBtn->setToolTip(tr("Очистити вікно. Події в базі залишаються."));
-    bar->addWidget(m_debugBox);
-    bar->addStretch(1);
-    bar->addWidget(clearBtn);
-    lay->addLayout(bar);
+    // шапка карточки; «Налагодження» и «Очистити» — в меню «⋮» вместо галочки и кнопки
+    m_header = new CardHeader(tr("Журнал подій"), QStringLiteral(":/icons/svg/bs5/journal-text.svg"), this);
+    auto *menu = new QMenu(this);
+    menu->setToolTipsVisible(true);
+    m_debugAction = menu->addAction(tr("Налагодження"));
+    m_debugAction->setCheckable(true);
+    m_debugAction->setToolTip(tr("Показувати службові повідомлення логера ID70–ID84"));
+    menu->addSeparator();
+    QAction *clearAct = menu->addAction(tr("Очистити"));
+    clearAct->setToolTip(tr("Очистити вікно. Події в базі залишаються."));
+    m_header->setMenu(menu);
+    lay->addWidget(m_header);
 
     m_view = new QPlainTextEdit(this);
     m_view->setReadOnly(true);
@@ -44,8 +46,8 @@ EventLog::EventLog(QWidget *parent)
     ThemeManager::setMono(m_view);              // общий шрифт темы не перебивает моноширинный
     lay->addWidget(m_view, 1);
 
-    connect(m_debugBox, &QCheckBox::toggled, this, &EventLog::setShowDebug);
-    connect(clearBtn, &QPushButton::clicked, this, &EventLog::clear);
+    connect(m_debugAction, &QAction::toggled, this, &EventLog::setShowDebug);
+    connect(clearAct, &QAction::triggered, this, &EventLog::clear);
 
     updateFormats();
 }
@@ -55,8 +57,8 @@ void EventLog::setShowDebug(bool on)
     if (m_showDebug == on)
         return;
     m_showDebug = on;
-    if (m_debugBox->isChecked() != on)
-        m_debugBox->setChecked(on);
+    if (m_debugAction->isChecked() != on)
+        m_debugAction->setChecked(on);
     rerender();
 }
 

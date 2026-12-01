@@ -81,6 +81,7 @@ public:
     void setBandLevels(int panel, double ok, double low);
 
     void resetZoom();                   ///< весь полёт
+    bool isEmpty() const { return !hasData(); }   ///< ни одной точки ни в одной линии
     void setGapMs(qint64 ms)            { m_gapMs = ms; update(); }
     void setEmptyText(const QString &t) { m_empty = t; update(); }
 

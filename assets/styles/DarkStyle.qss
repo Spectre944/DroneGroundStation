@@ -117,3 +117,10 @@ QPushButton[active="true"][buttonRole = "navigationButton"] {
 
 /* Моноширинный текст (таблицы с точками-заполнителями, журнал, координаты): ThemeManager::setMono */
 *[mono="true"] { Font-family: Consolas; }
+
+/* Карточка на странице «Прилади» (InstrumentsPage::place): фон, скругление, граница */
+QFrame[card="true"] {
+	background-color: palette(base);
+	border: 1px solid palette(mid);
+	border-radius: 8px;
+}

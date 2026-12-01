@@ -14,7 +14,8 @@
            (showLive) график текущего полёта сразу полный.
            Галочки — какие панели показывать; ПАЕД — линейная или логарифмическая шкала.
            Пороги «попередження» и «тривога» — пунктиром на панели ПАЕД.
-           Вид «Разом» (по умолчанию) / «Окремо» — кнопками над графиком, выбор запоминается
+           Вид «Разом» (по умолчанию) / «Окремо», панели, шкала и «Весь політ» — в меню «⋮»
+           шапки карточки; выбор вида запоминается
            (graphs/combined). «Разом»: ПАЕД — линии, высота — бледная заливка (шкала справа),
            аккумулятор — цветная полоса под осью по порогам setBatteryLevels.
 */
@@ -24,9 +25,9 @@
 
 #include "backend/classes/core_types.h"
 
-class QCheckBox;
+class QAction;
 class QLabel;
-class QPushButton;
+class CardHeader;
 class TimeSeriesPlot;
 
 class TimeSeriesView : public QWidget
@@ -49,16 +50,18 @@ private:
     void fill(const QVector<Measurement> &series);
     void addToPlot(const Measurement &m);
     void updateTitle();
+    void updateEmpty();                 ///< нет точек — компактная заглушка вместо графика
 
     TimeSeriesPlot *m_plot = nullptr;
-    QLabel      *m_source = nullptr;    ///< «поточний політ» / «політ «…»»
-    QCheckBox   *m_paed = nullptr;
-    QCheckBox   *m_height = nullptr;
-    QCheckBox   *m_batt = nullptr;
-    QCheckBox   *m_log = nullptr;
-    QPushButton *m_reset = nullptr;
-    QPushButton *m_together = nullptr;  ///< вид «Разом»
-    QPushButton *m_apart = nullptr;     ///< вид «Окремо»
+    CardHeader  *m_header = nullptr;    ///< значок, «Графіки польоту», источник, меню «⋮»
+    QLabel      *m_source = nullptr;    ///< «поточний політ» / «політ «…»» — состояние в шапке
+    QLabel      *m_empty = nullptr;     ///< заглушка «вимірювань ще немає»
+    QAction     *m_together = nullptr;  ///< меню: вид «Разом»
+    QAction     *m_apart = nullptr;     ///< меню: вид «Окремо»
+    QAction     *m_paed = nullptr;      ///< меню: панели
+    QAction     *m_height = nullptr;
+    QAction     *m_batt = nullptr;
+    QAction     *m_log = nullptr;       ///< меню: логарифмическая шкала ПАЕД
 
     int m_pPaed = -1, m_sPaed = -1, m_sPaed1m = -1;     ///< панель ПАЕД и её линии
     int m_pHeight = -1, m_sHeight = -1;
