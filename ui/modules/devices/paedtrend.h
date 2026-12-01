@@ -34,7 +34,7 @@ signals:
 
 public:
 
-    QSize sizeHint() const override { return QSize(220, 70); }
+    QSize sizeHint() const override { return QSize(220, 120); }
     QSize minimumSizeHint() const override { return QSize(120, 50); }
 
 protected:

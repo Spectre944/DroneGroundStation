@@ -27,7 +27,7 @@ public:
     void clear();
     void setExpanded(bool on);              ///< полное окно открыто — «▴»
 
-    QSize sizeHint() const override { return QSize(220, 70); }
+    QSize sizeHint() const override { return QSize(220, 120); }
     QSize minimumSizeHint() const override { return QSize(120, 50); }
 
 signals:

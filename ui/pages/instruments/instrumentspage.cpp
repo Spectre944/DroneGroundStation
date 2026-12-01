@@ -32,7 +32,7 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
     ui->gridLayout->setRowStretch(0, 0);
     ui->gridLayout->setRowStretch(3, 1);
     ui->gridLayout->setAlignment(ui->widget_bdbg, Qt::AlignTop);
-    m_reconInfo->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+    m_reconInfo->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     m_reconInfo->setMaximumHeight(320);         // журнал внутри — не выше ~10 строк
 
     m_spectrum->setMinimumHeight(420);          // раскрытый спектр — график нормальной высоты
