@@ -449,6 +449,7 @@ void MainWindow::setupCore()
     FlightPoints *points = instrumentsPage->flightPoints();
     connect(core, &DroneCore::measurement,    points, &FlightPoints::onMeasurement);
     connect(core, &DroneCore::sessionStarted, points, &FlightPoints::clear);
+    connect(core, &DroneCore::loggerStatusChanged, points, &FlightPoints::onLoggerStatus);
     connect(points, &FlightPoints::pointSelected, mapWidget, &MapWidget::selectLiveMeasurement);
     connect(mapWidget, &MapWidget::measurementClicked, this, [this, points](qint64, int index) {
         if (mapWidget->isViewingSession())

@@ -37,7 +37,11 @@ FlightPoints::FlightPoints(QWidget *parent)
     m_view->setMinimumHeight(800);
     lay->addWidget(m_view, 1);
 
-    connect(m_control, &TableControl::clearRequested, this, &FlightPoints::clear);
+    // ручная очистка — только вне разведки (кнопка ещё и недоступна, см. onLoggerStatus)
+    connect(m_control, &TableControl::clearRequested, this, [this] {
+        if (!m_recon)
+            clear();
+    });
     connect(m_control, &TableControl::adjustRequested, this, &FlightPoints::adjust);
     connect(m_view->selectionModel(), &QItemSelectionModel::currentRowChanged, this,
             [this](const QModelIndex &current) {
@@ -51,6 +55,17 @@ void FlightPoints::clear()
 {
     m_model->clearData();
     m_times.clear();
+}
+
+void FlightPoints::onLoggerStatus(const LoggerStatus &s)
+{
+    const bool recon = s.mode == LoggerMode::Work;
+    if (recon == m_recon)
+        return;
+    m_recon = recon;
+    m_control->setButtonEnabled(TableControl::WidgetType::Clear, !recon);
+    if (QWidget *b = m_control->getWidget(TableControl::WidgetType::Clear))
+        b->setToolTip(recon ? tr("Очистити можна після закінчення розвідки") : QString());
 }
 
 void FlightPoints::adjust()

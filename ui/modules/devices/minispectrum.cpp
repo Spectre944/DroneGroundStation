@@ -111,6 +111,13 @@ void MiniSpectrum::paintEvent(QPaintEvent *)
     // контур: в каждом пикселе — максимум попавших каналов, шкала log(1 + N)
     const QRectF r = frame.adjusted(6, fm.height() + 4, -6, -5);
     const int n = m_channels.size();
+
+    // сетка каналов 0, 256, 512, 768, 1024 — тонкие серые линии, только для ориентира
+    p.setPen(QPen(mix(base, text, 0.18), 1));
+    for (int c = 0; c <= 1024; c += 256) {
+        const double x = qRound(r.left() + double(c) / 1024.0 * r.width()) + 0.5;
+        p.drawLine(QPointF(x, r.top()), QPointF(x, r.bottom()));
+    }
     const int cols = qMax(2, int(r.width()));
     const double lt = std::log1p(double(top));
     QPainterPath line;
