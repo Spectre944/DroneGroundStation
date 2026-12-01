@@ -12,19 +12,22 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
     ui->setupUi(this);
 
     m_bdbg = new BdbgWidget(this);
+    // «Дані розвідки» пока не показывается (пробуем журнал рядом с БДБГ): объект остаётся,
+    // чтобы MainWindow подключал его как раньше и вернуть было одной строкой place(...)
     m_reconInfo = new ReconInfo(this);
-    m_eventLog = m_reconInfo->eventLog();       // журнал — внутри «Дані розвідки»
+    m_reconInfo->hide();
+    m_eventLog = new EventLog(this);
     m_spectrum = new SpectrumView(this);
     m_timeSeries = new TimeSeriesView(this);
     m_points = new FlightPoints(this);
 
     // Раскладка — по форме страницы (instrumentspage.ui, gridLayout):
-    //   0: БДБГ | «Дані розвідки» с журналом
+    //   0: БДБГ | журнал событий (шире — stretch 1 : 2)
     //   1: спектр — по щелчку на мини-спектре БДБГ
     //   2: графики полёта — по щелчку на мини-графике БДБГ
     //   3: точки текущего полёта
     place(ui->widget_bdbg, m_bdbg);
-    place(ui->widget_recon_data, m_reconInfo);
+    place(ui->widget_recon_data, m_eventLog);
     place(ui->widge_spectrum, m_spectrum);
     place(ui->widget_flight_data, m_timeSeries);
     place(ui->widget_checkpoin_table, m_points);
@@ -35,9 +38,10 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
     ui->gridLayout->setVerticalSpacing(10);
     ui->gridLayout->setRowStretch(0, 0);
     ui->gridLayout->setRowStretch(3, 1);
+    ui->gridLayout->setColumnStretch(0, 1);     // БДБГ
+    ui->gridLayout->setColumnStretch(1, 2);     // журнал — шире
     ui->gridLayout->setAlignment(ui->widget_bdbg, Qt::AlignTop);
-    m_reconInfo->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
-    m_reconInfo->setMaximumHeight(320);         // журнал внутри — не выше ~10 строк
+    m_eventLog->setMaximumHeight(320);          // журнал — не выше ~10 строк
 
     ui->widge_spectrum->hide();
     ui->widget_flight_data->hide();

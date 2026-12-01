@@ -1213,17 +1213,22 @@ Start spectrum acquisition?</translation>
 <context>
     <name>EventLog</name>
     <message>
-        <location filename="../ui/modules/eventLog/eventlog.cpp" line="+29"/>
+        <location filename="../ui/modules/eventLog/eventlog.cpp" line="+28"/>
+        <source>Журнал подій</source>
+        <translation>Event log</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Налагодження</source>
         <translation>Debugging</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Показувати службові повідомлення логера ID70–ID84</source>
         <translation>Show logger service messages ID70–ID84</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Очистити</source>
         <translation>Clear</translation>
     </message>
@@ -1233,7 +1238,7 @@ Start spectrum acquisition?</translation>
         <translation>Clear the window. Events remain in the database.</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+78"/>
         <source>Порт</source>
         <translation>Port</translation>
     </message>

@@ -9,7 +9,8 @@
 #include "backend/classes/core_types.h"
 
 class QPlainTextEdit;
-class QCheckBox;
+class QAction;
+class CardHeader;
 
 /**
     @brief Журнал событий: QPlainTextEdit, одна строка — одно событие.
@@ -68,7 +69,8 @@ private:
     QString alarmText(const Alarm &a) const;
 
     QPlainTextEdit  *m_view = nullptr;
-    QCheckBox       *m_debugBox = nullptr;
+    CardHeader      *m_header = nullptr;    ///< «Журнал подій» и меню «⋮»: «Налагодження», «Очистити»
+    QAction         *m_debugAction = nullptr;
 
     QVector<Entry>   m_entries;
     int              m_max = 5000;
