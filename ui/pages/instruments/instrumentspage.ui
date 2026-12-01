@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>500</width>
-    <height>700</height>
+    <width>607</width>
+    <height>850</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -39,8 +39,8 @@
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>500</width>
-        <height>700</height>
+        <width>607</width>
+        <height>850</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="contentLayout">
@@ -60,17 +60,43 @@
         <number>10</number>
        </property>
        <item>
-        <spacer name="verticalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
+        <layout class="QGridLayout" name="gridLayout">
+         <property name="horizontalSpacing">
+          <number>12</number>
          </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
+         <property name="verticalSpacing">
+          <number>10</number>
          </property>
-        </spacer>
+         <item row="2" column="0" colspan="2">
+          <widget class="QWidget" name="widget_flight_data" native="true"/>
+         </item>
+         <item row="0" column="1">
+          <widget class="QWidget" name="widget_recon_data" native="true"/>
+         </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QWidget" name="widget_checkpoin_table" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>600</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QWidget" name="widget_bdbg" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="2">
+          <widget class="QWidget" name="widge_spectrum" native="true"/>
+         </item>
+        </layout>
        </item>
       </layout>
      </widget>

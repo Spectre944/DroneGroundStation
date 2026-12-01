@@ -426,6 +426,7 @@ void MainWindow::setupCore()
         connect(mapWidget, &MapWidget::spectrumClicked, this,
                 [this, spectrum](qint64 id, quint16 number, const QDateTime &start) {
             showPage(pageStack->indexOf(instrumentsPage));
+            instrumentsPage->showSpectrum(true);
             spectrum->openSpectrum(id, number, start);
         });
         connect(spectrum, &SpectrumView::spectrumShown, mapWidget, &MapWidget::selectSpectrum);
@@ -441,11 +442,14 @@ void MainWindow::setupCore()
     BdbgWidget *bdbg = instrumentsPage->bdbg();
     connect(core, &DroneCore::measurement,         bdbg, &BdbgWidget::onMeasurement);
     connect(core, &DroneCore::loggerStatusChanged, bdbg, &BdbgWidget::onLoggerStatus);
+    connect(core, &DroneCore::spectrumUpdated,     bdbg, &BdbgWidget::setSpectrum);
+    connect(core, &DroneCore::spectrumFinished,    bdbg, &BdbgWidget::setSpectrum);
 
     // Точки текущего полёта: таблица ↔ карта
     FlightPoints *points = instrumentsPage->flightPoints();
     connect(core, &DroneCore::measurement,    points, &FlightPoints::onMeasurement);
     connect(core, &DroneCore::sessionStarted, points, &FlightPoints::clear);
+    connect(core, &DroneCore::loggerStatusChanged, points, &FlightPoints::onLoggerStatus);
     connect(points, &FlightPoints::pointSelected, mapWidget, &MapWidget::selectLiveMeasurement);
     connect(mapWidget, &MapWidget::measurementClicked, this, [this, points](qint64, int index) {
         if (mapWidget->isViewingSession())

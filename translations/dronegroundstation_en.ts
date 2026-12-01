@@ -140,29 +140,29 @@
     <name>BdbgWidget</name>
     <message>
         <location filename="../ui/modules/devices/bdbgwidget.ui" line="+14"/>
-        <location line="+21"/>
+        <location line="+36"/>
         <source>БДБГ-15С</source>
         <translation>BDBG-15S</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+133"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="+146"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+50"/>
         <source>ПАЕД</source>
         <translation>Dose rate</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+15"/>
+        <location line="-28"/>
+        <location line="+13"/>
         <source>—</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-90"/>
+        <location filename="../ui/modules/devices/bdbgwidget.cpp" line="-101"/>
         <source>Статистична похибка БДБГ: логер її не передає (ID22) — відкрите питання</source>
         <translation>BDBG statistical error: the logger does not transmit it (ID22) — open question</translation>
     </message>
@@ -172,7 +172,7 @@
         <translation>error: —</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+50"/>
         <source>ПАЕД на висоті польоту: %1</source>
         <translation>Dose rate at flight height: %1</translation>
     </message>
@@ -1644,7 +1644,12 @@ Start spectrum acquisition?</translation>
         <translation>State</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+42"/>
+        <source>Очистити можна після закінчення розвідки</source>
+        <translation>The table can be cleared after reconnaissance ends</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Координати
 ш: %1
 д: %2
@@ -2553,7 +2558,7 @@ Finish reconnaissance?</translation>
         <translation>Reconnaissance not finished</translation>
     </message>
     <message>
-        <location line="+128"/>
+        <location line="+132"/>
         <source>Експорт CSV — збережено</source>
         <translation>CSV export — saved</translation>
     </message>
@@ -2885,6 +2890,34 @@ Finish reconnaissance?</translation>
     </message>
 </context>
 <context>
+    <name>MiniSpectrum</name>
+    <message>
+        <location filename="../ui/modules/devices/minispectrum.cpp" line="+47"/>
+        <source>Натисніть — сховати спектр</source>
+        <translation>Click — hide spectrum</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Натисніть — показати спектр</source>
+        <translation>Click — show spectrum</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>▴ сховати</source>
+        <translation>▴ hide</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>▾ спектр</source>
+        <translation>▾ spectrum</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>немає спектра</source>
+        <translation>no spectrum</translation>
+    </message>
+</context>
+<context>
     <name>PaedTrend</name>
     <message>
         <location filename="../ui/modules/devices/paedtrend.cpp" line="+38"/>
@@ -3126,7 +3159,7 @@ Finish reconnaissance?</translation>
     <name>ReconInfo</name>
     <message>
         <location filename="../ui/modules/devices/reconinfo.ui" line="+14"/>
-        <location line="+15"/>
+        <location line="+30"/>
         <source>Дані розвідки</source>
         <translation>Reconnaissance data</translation>
     </message>
@@ -3205,7 +3238,7 @@ Finish reconnaissance?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>немає координат</source>
         <translation>no coordinates</translation>
     </message>

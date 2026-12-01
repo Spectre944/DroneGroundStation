@@ -38,7 +38,11 @@ public:
     BdbgWidget     *bdbg() const           { return m_bdbg; }
     FlightPoints   *flightPoints() const   { return m_points; }
 
+    /// Показать / скрыть полное окно спектра (мини-спектр БДБГ, значок спектра на карте)
+    void showSpectrum(bool show);
+
 private:
+    void place(QWidget *slot, QWidget *card);
     Ui::InstrumentsPage *ui;
     TimeSeriesView *m_timeSeries = nullptr;
     SpectrumView   *m_spectrum = nullptr;

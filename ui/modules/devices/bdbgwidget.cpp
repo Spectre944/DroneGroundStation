@@ -1,6 +1,7 @@
 #include "bdbgwidget.h"
 #include "ui_bdbgwidget.h"
 #include "paedtrend.h"
+#include "minispectrum.h"
 
 #include <QEvent>
 #include <QPainter>
@@ -30,15 +31,16 @@ BdbgWidget::BdbgWidget(QWidget *parent)
     ui->label_bdbg_paed->setTextFormat(Qt::RichText);
 
     // мини-график — внутрь заготовки widget_time_graph
-    auto *lay = new QVBoxLayout(ui->widget_time_graph);
-    lay->setContentsMargins(0, 0, 0, 0);
-    m_trend = new PaedTrend(ui->widget_time_graph);
-    lay->addWidget(m_trend);
+    m_trend = new PaedTrend(this);
+    ui->verticalLayout_graph->addWidget(m_trend);
     connect(m_trend, &PaedTrend::clicked, this, &BdbgWidget::trendClicked);
+    m_spectrum = new MiniSpectrum(this);
+    ui->verticalLayout_spectrum->addWidget(m_spectrum);
+    connect(m_spectrum, &MiniSpectrum::clicked, this, &BdbgWidget::spectrumClicked);
     ui->gridLayout_3->setColumnStretch(0, 0);
     ui->gridLayout_3->setColumnStretch(1, 1);
-    ui->widget_time_graph->setMinimumHeight(80);
-    m_trend->setMinimumHeight(80);
+    // мини-виджеты фиксированной высоты: карточка не растягивается по высоте ряда
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
 
     ui->label_static_error->setToolTip(tr("Статистична похибка БДБГ: логер її не передає (ID22) — відкрите питання"));
 
@@ -69,6 +71,17 @@ void BdbgWidget::clear()
 void BdbgWidget::setTrendExpanded(bool on)
 {
     m_trend->setExpanded(on);
+}
+
+void BdbgWidget::setSpectrumExpanded(bool on)
+{
+    m_spectrum->setExpanded(on);
+}
+
+void BdbgWidget::setSpectrum(const Spectrum &s)
+{
+    if (s.info.source != DataSource::Sd)
+        m_spectrum->setSpectrum(s);
 }
 
 void BdbgWidget::setThresholds(double warn, double alarm)
