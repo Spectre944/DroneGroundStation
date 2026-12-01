@@ -38,6 +38,7 @@ qt_add_executable(DroneGroundStation
     ui/modules/devices/paedtrend.cpp ui/modules/devices/paedtrend.h
     ui/modules/devices/minispectrum.cpp ui/modules/devices/minispectrum.h
     ui/modules/theme/thememanager.cpp ui/modules/theme/thememanager.h
+    ui/components/card/cardheader.cpp ui/components/card/cardheader.h
     ui/modules/devices/flightpoints.cpp ui/modules/devices/flightpoints.h
     ui/modules/devices/reconinfo.cpp ui/modules/devices/reconinfo.h ui/modules/devices/reconinfo.ui
     ui/modules/tables/tabledata.cpp ui/modules/tables/tabledata.h ui/modules/tables/tabledata.ui

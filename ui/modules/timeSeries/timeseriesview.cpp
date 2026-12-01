@@ -2,12 +2,12 @@
 #include "ui/modules/theme/thememanager.h"
 #include "timeseriesplot.h"
 
-#include <QButtonGroup>
-#include <QCheckBox>
-#include <QHBoxLayout>
+#include <QActionGroup>
 #include <QLabel>
-#include <QPushButton>
+#include <QMenu>
 #include <QVBoxLayout>
+
+#include "ui/components/card/cardheader.h"
 
 #include "backend/settings/settings.h"
 #include "ui/modules/indicatorPanel/indicatoritem.h"   // StatusColor
@@ -24,55 +24,39 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
 {
     auto *lay = new QVBoxLayout(this);
     lay->setContentsMargins(0, 0, 0, 0);
-    lay->setSpacing(6);
+    lay->setSpacing(8);
 
-    // ---- заголовок ----
-    auto *head = new QHBoxLayout();
-    auto *title = new QLabel(tr("Графіки польоту"), this);
-    QFont tf = title->font();
-    tf.setBold(true);
-    title->setFont(tf);
-    m_source = new QLabel(this);
-    ThemeManager::setRole(title, "lg");             // размеры — ролями стиля
-    ThemeManager::setRole(m_source, "sm");
-    m_source->setWordWrap(true);
-    head->addWidget(title);
-    head->addStretch(1);
-    // вид: всё на одном графике или панелями
-    m_together = new QPushButton(tr("Разом"), this);
-    m_apart = new QPushButton(tr("Окремо"), this);
-    auto *mode = new QButtonGroup(this);
-    for (QPushButton *b : {m_together, m_apart}) {
-        b->setCheckable(true);
-        mode->addButton(b);
-        head->addWidget(b);
+    // ---- шапка: значок, название, источник данных, меню «⋮» ----
+    m_header = new CardHeader(tr("Графіки польоту"), QStringLiteral(":/icons/svg/bs5/graph-up.svg"), this);
+    m_source = m_header->state();
+    lay->addWidget(m_header);
+
+    // ---- меню: вид, панели, шкала, весь полёт (вместо кнопок и галочек) ----
+    auto *menu = new QMenu(this);
+    auto *mode = new QActionGroup(menu);
+    m_together = menu->addAction(tr("Разом"));
+    m_apart = menu->addAction(tr("Окремо"));
+    for (QAction *a : {m_together, m_apart}) {
+        a->setCheckable(true);
+        mode->addAction(a);
     }
-    head->addSpacing(8);
-    m_reset = new QPushButton(tr("Весь політ"), this);
-    head->addWidget(m_reset);
-    lay->addLayout(head);
-    lay->addWidget(m_source);           // источник — отдельной строкой: страница «Прилади» узкая
-
-    // ---- какие графики показывать ----
-    auto *opts = new QHBoxLayout();
-    m_paed = new QCheckBox(tr("ПАЕД"), this);
-    m_height = new QCheckBox(tr("Висота"), this);
-    m_batt = new QCheckBox(tr("Акумулятор"), this);
-    m_log = new QCheckBox(tr("Лог. шкала"), this);
-    m_log->setToolTip(tr("ПАЕД — логарифмічна шкала"));
-    for (QCheckBox *c : {m_paed, m_height, m_batt})
-        c->setChecked(true);
-    opts->addWidget(m_paed);
-    opts->addWidget(m_height);
-    opts->addWidget(m_batt);
-    opts->addStretch(1);
-    opts->addWidget(m_log);
-    lay->addLayout(opts);
+    menu->addSeparator();
+    m_paed = menu->addAction(tr("ПАЕД"));
+    m_height = menu->addAction(tr("Висота"));
+    m_batt = menu->addAction(tr("Акумулятор"));
+    for (QAction *a : {m_paed, m_height, m_batt}) {
+        a->setCheckable(true);
+        a->setChecked(true);
+    }
+    m_log = menu->addAction(tr("ПАЕД — логарифмічна шкала"));
+    m_log->setCheckable(true);
+    menu->addSeparator();
+    QAction *whole = menu->addAction(tr("Весь політ"));
+    m_header->setMenu(menu);
 
     // ---- график ----
     m_plot = new TimeSeriesPlot(this);
     m_plot->setMinimumHeight(380);
-    m_plot->setEmptyText(tr("Вимірювань ще немає"));
 
     m_pPaed   = m_plot->addPanel(tr("ПАЕД, мкЗв/год"), tr("мкЗв/год"), 3);
     m_sPaed   = m_plot->addSeries(m_pPaed, tr("ПАЕД"), StatusColor::info());
@@ -84,6 +68,13 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
     m_sBatt   = m_plot->addSeries(m_pBatt, tr("АКБ"), StatusColor::warning());
     lay->addWidget(m_plot, 1);
 
+    // нет точек — компактная строка вместо пустого графика
+    m_empty = new QLabel(this);
+    m_empty->setAlignment(Qt::AlignCenter);
+    m_empty->setMinimumHeight(80);
+    ThemeManager::setRole(m_empty, "sm", "secondary");
+    lay->addWidget(m_empty);
+
     // роли в виде «Разом»: ПАЕД — главная, высота — фон, аккумулятор — цветная полоса
     m_plot->setPanelRole(m_pPaed, TimeSeriesPlot::Role::Primary);
     m_plot->setPanelRole(m_pHeight, TimeSeriesPlot::Role::Background);
@@ -93,17 +84,17 @@ TimeSeriesView::TimeSeriesView(QWidget *parent)
     const bool together = Settings::instance().getValue(KEY_COMBINED, true).toBool();
     (together ? m_together : m_apart)->setChecked(true);
     m_plot->setCombined(together);
-    connect(m_together, &QPushButton::toggled, this, [this](bool on) {
+    connect(m_together, &QAction::toggled, this, [this](bool on) {
         m_plot->setCombined(on);
         Settings::instance().setValue(KEY_COMBINED, on);
         Settings::instance().saveSettings();
     });
 
-    connect(m_paed,   &QCheckBox::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pPaed, on); });
-    connect(m_height, &QCheckBox::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pHeight, on); });
-    connect(m_batt,   &QCheckBox::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pBatt, on); });
-    connect(m_log,    &QCheckBox::toggled, this, [this](bool on) { m_plot->setPanelLog(m_pPaed, on); });
-    connect(m_reset,  &QPushButton::clicked, m_plot, &TimeSeriesPlot::resetZoom);
+    connect(m_paed,   &QAction::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pPaed, on); });
+    connect(m_height, &QAction::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pHeight, on); });
+    connect(m_batt,   &QAction::toggled, this, [this](bool on) { m_plot->setPanelVisible(m_pBatt, on); });
+    connect(m_log,    &QAction::toggled, this, [this](bool on) { m_plot->setPanelLog(m_pPaed, on); });
+    connect(whole,    &QAction::triggered, m_plot, &TimeSeriesPlot::resetZoom);
 
     updateTitle();
 }
@@ -230,4 +221,15 @@ void TimeSeriesView::updateTitle()
                                    m_archiveName.toHtmlEscaped(),
                                    m_loading ? tr(" · завантаження…") : QString()));
     }
+    updateEmpty();
+}
+
+void TimeSeriesView::updateEmpty()
+{
+    const bool empty = m_plot->isEmpty();
+    m_plot->setVisible(!empty);
+    m_empty->setVisible(empty);
+    m_empty->setText(m_loading ? tr("Завантаження…")
+                               : m_showingLive ? tr("Вимірювань ще немає — графік з'явиться з першим вимірюванням")
+                                               : tr("У цьому польоті вимірювань немає"));
 }

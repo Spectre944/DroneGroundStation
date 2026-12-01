@@ -228,6 +228,14 @@
     </message>
 </context>
 <context>
+    <name>CardHeader</name>
+    <message>
+        <location filename="../ui/components/card/cardheader.cpp" line="+40"/>
+        <source>Налаштування відображення</source>
+        <translation>Display settings</translation>
+    </message>
+</context>
+<context>
     <name>CoordHandler</name>
     <message>
         <location filename="../backend/coords/coordhandler.cpp" line="+785"/>
@@ -4774,18 +4782,18 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
 <context>
     <name>SpectrumView</name>
     <message>
-        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+41"/>
-        <location line="+354"/>
+        <location filename="../ui/modules/spectrumView/spectrumview.cpp" line="+36"/>
+        <location line="+363"/>
         <source>Спектр</source>
         <translation>Spectrum</translation>
     </message>
     <message>
-        <location line="-339"/>
+        <location line="-314"/>
         <source>Логарифмічна шкала</source>
         <translation>Logarithmic scale</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Скинути масштаб</source>
         <translation>Reset zoom</translation>
     </message>
@@ -4795,7 +4803,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Clear</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-8"/>
         <source>Водоспад</source>
         <translation>Waterfall</translation>
     </message>
@@ -4805,27 +4813,12 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Acquisition portions over time (top to bottom) × channels</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-37"/>
         <source>Спектр:</source>
         <translation>Spectrum:</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Порівняти з:</source>
-        <translation>Compare with:</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Канали: від</source>
-        <translation>Channels: from</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>до</source>
-        <translation>to</translation>
-    </message>
-    <message>
-        <location line="+162"/>
+        <location line="+230"/>
         <source>№%1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4840,7 +4833,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>%1 µSv/h</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+11"/>
         <source>Поточний (живий набір)</source>
         <translation>Current (live acquisition)</translation>
     </message>
@@ -4850,17 +4843,27 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>No spectra in this flight</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-163"/>
         <source>Без порівняння</source>
         <translation>No comparison</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-68"/>
+        <source>Спектра ще немає — з&apos;явиться з першою порцією набору</source>
+        <translation>No spectrum yet — it will appear with the first acquisition portion</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Порівняти з</source>
+        <translation>Compare with</translation>
+    </message>
+    <message>
+        <location line="+50"/>
         <source>Поточний набір</source>
         <translation>Current acquisition</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+197"/>
         <source>&lt;span style=&apos;color:#8E6CEF&apos;&gt;Йде набір спектра №%1&lt;/span&gt; — щоб дивитися його, оберіть «Поточний»%2</source>
         <translation>&lt;span style=&apos;color:#8E6CEF&apos;&gt;Spectrum #%1 is being acquired&lt;/span&gt; — to view it, select «Current»%2</translation>
     </message>
@@ -4870,7 +4873,7 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation> after returning to the current flight</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+63"/>
         <source>немає даних</source>
         <translation>no data</translation>
     </message>
@@ -4891,16 +4894,11 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
     </message>
     <message>
         <location line="+7"/>
-        <source>набір · %1 / %2</source>
-        <translation>acquiring · %1 / %2</translation>
+        <source>йде набір</source>
+        <translation>acquiring</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>набір · %1 · до команди «Зупинити»</source>
-        <translation>acquiring · %1 · until the «Stop» command</translation>
-    </message>
-    <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Порцій: %1</source>
         <translation>Portions: %1</translation>
     </message>
@@ -5310,12 +5308,12 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
 <context>
     <name>TimeSeriesView</name>
     <message>
-        <location filename="../ui/modules/timeSeries/timeseriesview.cpp" line="+31"/>
+        <location filename="../ui/modules/timeSeries/timeseriesview.cpp" line="+30"/>
         <source>Графіки польоту</source>
         <translation>Flight charts</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+7"/>
         <source>Разом</source>
         <translation>Together</translation>
     </message>
@@ -5325,44 +5323,34 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Separate</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+16"/>
         <source>Весь політ</source>
         <translation>Whole flight</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+20"/>
+        <location line="-10"/>
+        <location line="+18"/>
         <source>ПАЕД</source>
         <translation>Dose rate</translation>
     </message>
     <message>
-        <location line="-19"/>
-        <location line="+23"/>
+        <location line="-17"/>
+        <location line="+21"/>
         <source>Висота</source>
         <translation>Height</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-20"/>
         <source>Акумулятор</source>
         <translation>Battery</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Лог. шкала</source>
-        <translation>Log scale</translation>
-    </message>
-    <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>ПАЕД — логарифмічна шкала</source>
         <translation>Dose rate — logarithmic scale</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>Вимірювань ще немає</source>
-        <translation>No measurements yet</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+10"/>
         <source>ПАЕД, мкЗв/год</source>
         <translation>Dose rate, µSv/h</translation>
     </message>
@@ -5402,12 +5390,13 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <translation>Battery</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+73"/>
+        <location line="+91"/>
         <source>Завантаження…</source>
         <translation>Loading…</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="-70"/>
         <source>попередження</source>
         <translation>warning</translation>
     </message>
@@ -5440,6 +5429,16 @@ Click — channel marker · Right button — pan · Wheel — zoom · Double-cli
         <location line="+2"/>
         <source> · завантаження…</source>
         <translation> · loading…</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Вимірювань ще немає — графік з&apos;явиться з першим вимірюванням</source>
+        <translation>No measurements yet — the chart will appear with the first measurement</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>У цьому польоті вимірювань немає</source>
+        <translation>No measurements in this flight</translation>
     </message>
 </context>
 <context>

@@ -6,14 +6,14 @@
 
 #include "backend/classes/core_types.h"
 
+class QAction;
 class QLabel;
-class QCheckBox;
 class QComboBox;
+class QMenu;
 class QStackedWidget;
 class WaterfallPlot;
-class QPushButton;
-class QSpinBox;
 class QProgressBar;
+class CardHeader;
 class QTimer;
 class SpectrumPlot;
 
@@ -62,7 +62,6 @@ signals:
 
 private slots:
     void onRangeChanged(double from, double to);
-    void onRangeEdited();
     void tick();
 
 private:
@@ -70,6 +69,9 @@ private:
     void fillLists();                           ///< списки «Спектр» и «Порівняти з»
     void pick(int index);                       ///< -1 — «Поточний», иначе номер в m_list
     void updateLiveHint();
+    void fillCompareMenu();                     ///< подменю «Порівняти з» — при открытии
+    void compareWith(int index);                ///< -2 — без сравнения, -1 — идущий набор, иначе m_list
+    void updateEmpty();                         ///< нет спектра — компактная заглушка вместо графика
     QString itemText(const Spectrum &s) const;
     static bool sameSpectrum(const SpectrumInfo &a, const SpectrumInfo &b);
     void updateHeader();
@@ -77,18 +79,18 @@ private:
     QString stopReasonText(SpectrumStopReason r) const;
 
     SpectrumPlot *m_plot     = nullptr;
+    CardHeader   *m_header   = nullptr;     ///< значок, «Спектр №N», состояние, меню «⋮»
     QLabel       *m_title    = nullptr;
     QLabel       *m_state    = nullptr;
-    QProgressBar *m_progress = nullptr;
-    QCheckBox    *m_log      = nullptr;
-    QPushButton  *m_reset    = nullptr;
-    QPushButton  *m_clear    = nullptr;
-    QSpinBox     *m_from     = nullptr;
-    QSpinBox     *m_to       = nullptr;
+    QProgressBar *m_progress = nullptr;     ///< ход набора — под графиком
     QTimer       *m_timer    = nullptr;
     QComboBox    *m_pick     = nullptr;     ///< «Спектр»
-    QComboBox    *m_cmp      = nullptr;     ///< «Порівняти з»
-    QPushButton  *m_wfButton = nullptr;     ///< «Водоспад»
+    QMenu        *m_menu     = nullptr;     ///< меню «⋮»: вид, шкала, сравнение, сброс, очистка
+    QMenu        *m_cmpMenu  = nullptr;     ///< «Порівняти з ▸»
+    QAction      *m_logAction = nullptr;    ///< «Логарифмічна шкала»
+    QAction      *m_wfAction  = nullptr;    ///< «Водоспад»
+    int           m_cmpIndex  = -2;         ///< выбранное сравнение (см. compareWith)
+    QLabel       *m_empty    = nullptr;     ///< заглушка «спектра ще немає»
     QLabel       *m_liveHint = nullptr;     ///< «йде набір спектра №N»
     QStackedWidget *m_stack  = nullptr;     ///< график / водопад
     WaterfallPlot  *m_waterfall = nullptr;

@@ -1,5 +1,6 @@
 #include "instrumentspage.h"
 
+#include <QFrame>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include "ui_instrumentspage.h"
@@ -29,13 +30,15 @@ InstrumentsPage::InstrumentsPage(QWidget *parent)
     place(ui->widget_checkpoin_table, m_points);
 
     // лишняя высота — таблице точек, верхние ряды — по содержимому
+    // отступы по сетке 8 px: между карточками 10, внутри карточки 12, внутри шапки 8
+    ui->gridLayout->setHorizontalSpacing(10);
+    ui->gridLayout->setVerticalSpacing(10);
     ui->gridLayout->setRowStretch(0, 0);
     ui->gridLayout->setRowStretch(3, 1);
     ui->gridLayout->setAlignment(ui->widget_bdbg, Qt::AlignTop);
     m_reconInfo->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     m_reconInfo->setMaximumHeight(320);         // журнал внутри — не выше ~10 строк
 
-    m_spectrum->setMinimumHeight(420);          // раскрытый спектр — график нормальной высоты
     ui->widge_spectrum->hide();
     ui->widget_flight_data->hide();
     connect(m_bdbg, &BdbgWidget::spectrumClicked, this, [this] {
@@ -55,13 +58,21 @@ InstrumentsPage::~InstrumentsPage()
 }
 
 /**
-    @brief Карточка — внутрь заготовки из формы (без отступов).
+    @brief Карточка — внутрь заготовки из формы: рамка-карточка (фон, скругление, граница —
+           правило QFrame[card="true"] в теме) и внутренний отступ 12 px.
 */
 void InstrumentsPage::place(QWidget *slot, QWidget *card)
 {
     auto *lay = new QVBoxLayout(slot);
     lay->setContentsMargins(0, 0, 0, 0);
-    lay->addWidget(card);
+
+    auto *frame = new QFrame(slot);
+    frame->setProperty("card", true);
+    frame->setSizePolicy(card->sizePolicy());
+    auto *inner = new QVBoxLayout(frame);
+    inner->setContentsMargins(12, 12, 12, 12);
+    inner->addWidget(card);
+    lay->addWidget(frame);
 }
 
 void InstrumentsPage::showSpectrum(bool show)
